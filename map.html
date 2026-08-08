@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>지도 · 태평양 대작전</title>
+  <meta name="description" content="8세 어린이를 위한 태평양 전쟁 역사 학습 사이트">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./css/common.css">
+  <link rel="stylesheet" href="./css/map.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>⚓</text></svg>">
+</head>
+<body class="page-map">
+  <a class="skip-link" href="#main">본문 바로가기</a>
+  <header class="site-nav">
+    <a class="nav-home" href="./index.html"><span class="nav-logo" aria-hidden="true">⚓</span> 태평양 대작전</a>
+    <nav class="nav-links" aria-label="주요 메뉴">
+      <a href="./map.html" class="nav-link" data-page="map">🗺️ 지도</a>
+      <a href="./fleet.html" class="nav-link" data-page="fleet">🚢 도감</a>
+      <a href="./quiz.html" class="nav-link" data-page="quiz">⭐ 퀴즈</a>
+    </nav>
+  </header>
+  <main id="main" class="map-main">
+    <section class="map-experience" aria-labelledby="map-heading">
+      <div class="map-toolbar">
+        <div class="map-heading-wrap">
+          <p class="map-kicker">이야기 따라가기</p>
+          <h1 id="map-heading">태평양 전선 지도</h1>
+        </div>
+        <div class="map-toolbar-actions">
+          <p id="story-progress" class="story-progress" aria-live="polite">1/11</p>
+          <button id="explore-toggle" class="btn btn-ghost explore-toggle" type="button" aria-pressed="false">🔍 탐험 모드</button>
+        </div>
+      </div>
+
+      <div id="chapter-tabs" class="chapter-tabs" role="tablist" aria-label="이야기 장 선택"></div>
+
+      <div id="map-stage" class="map-stage">
+        <div id="map-canvas" class="map-canvas" aria-label="태평양 전선 지도"></div>
+        <aside id="event-card" class="event-card card" aria-live="polite" aria-atomic="true"></aside>
+      </div>
+
+      <div id="map-nav" class="map-nav" aria-label="이야기 진행">
+        <button id="previous-event" class="btn btn-ghost btn-big" type="button">◀ 이전</button>
+        <button id="next-event" class="btn btn-primary btn-big" type="button">다음 ▶</button>
+        <button id="return-story" class="btn btn-primary btn-big" type="button" hidden>스토리로 돌아가기</button>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <p>어린이 역사 공부를 위해 만든 사이트예요. 사진 출처는 <a href="https://github.com/taehyeonglim/ww2/blob/main/CREDITS.md">여기</a>에 있어요.</p>
+  </footer>
+  <script src="./assets/map/pacific-paths.js"></script>
+  <script src="./js/data/events.js"></script>
+  <script src="./js/common.js"></script>
+  <script src="./js/map.js"></script>
+</body>
+</html>
