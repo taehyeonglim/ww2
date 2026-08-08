@@ -524,20 +524,26 @@ window.PACIFIC = window.PACIFIC || {};
       refs.card.scrollTop = 0;
     }
 
+    function focusCardTitle() {
+      const title = refs.card.querySelector('h2');
+      if (!title) return;
+      title.setAttribute('tabindex', '-1');
+      title.focus();
+    }
+
     function renderChapterTabs() {
       clear(refs.chapters);
       const current = getEvent();
       chapters.forEach(function (chapter) {
         const tab = createElement('button', 'chapter-tab', chapter.title);
         tab.type = 'button';
-        tab.setAttribute('role', 'tab');
-        tab.setAttribute('aria-selected', String(current.chapter === chapter.id && !state.ending));
+        tab.setAttribute('aria-pressed', String(current.chapter === chapter.id && !state.ending));
         tab.setAttribute('aria-label', chapter.title + ': ' + chapter.tagline);
         tab.addEventListener('click', function () {
           const chapterIndex = events.findIndex(function (event) {
             return event.chapter === chapter.id;
           });
-          if (chapterIndex >= 0) setStoryIndex(chapterIndex);
+          if (chapterIndex >= 0) setStoryIndex(chapterIndex, true);
         });
         refs.chapters.appendChild(tab);
       });
@@ -551,7 +557,7 @@ window.PACIFIC = window.PACIFIC || {};
     }
 
     function updateNavigation() {
-      const isStory = state.mode === 'story' && !state.ending;
+      const isStory = state.mode === 'story' && !state.ending && state.detailIndex === null;
       refs.previous.hidden = !isStory;
       refs.next.hidden = !isStory;
       refs.returnStory.hidden = state.mode !== 'explore';
@@ -559,22 +565,23 @@ window.PACIFIC = window.PACIFIC || {};
       refs.progress.textContent = getEvent().order + '/' + events.length;
     }
 
-    function renderInterface() {
+    function renderInterface(focusTitle) {
       stopTts();
       updateToggle();
       renderChapterTabs();
       updateNavigation();
       renderMapLayers();
       renderCard();
+      if (focusTitle) focusCardTitle();
     }
 
-    function setStoryIndex(index) {
+    function setStoryIndex(index, focusTitle) {
       const nextIndex = clamp(index, 0, events.length - 1);
       state.mode = 'story';
       state.ending = false;
       state.detailIndex = null;
       state.currentIndex = nextIndex;
-      renderInterface();
+      renderInterface(Boolean(focusTitle));
       animateView(viewForEvent(getEvent()), false);
     }
 
@@ -591,7 +598,7 @@ window.PACIFIC = window.PACIFIC || {};
       const event = getEvent();
       if (!event.detail) return;
       state.detailIndex = 0;
-      renderInterface();
+      renderInterface(true);
       animateView(viewForEvent(event), false);
     }
 
@@ -601,21 +608,21 @@ window.PACIFIC = window.PACIFIC || {};
       const boundedStep = clamp(nextStep, 0, event.detail.length - 1);
       if (boundedStep === state.detailIndex) return;
       state.detailIndex = boundedStep;
-      renderInterface();
+      renderInterface(true);
       animateView(viewForEvent(event), false);
     }
 
     function leaveDetail() {
       if (state.detailIndex === null) return;
       state.detailIndex = null;
-      renderInterface();
+      renderInterface(true);
       animateView(viewForEvent(getEvent()), false);
     }
 
     function finishStory() {
       state.ending = true;
       state.detailIndex = null;
-      renderInterface();
+      renderInterface(true);
       animateView(fullView, false);
     }
 
@@ -623,7 +630,7 @@ window.PACIFIC = window.PACIFIC || {};
       state.mode = 'explore';
       state.ending = false;
       state.detailIndex = null;
-      renderInterface();
+      renderInterface(true);
       animateView(fullView, true);
     }
 
@@ -631,7 +638,7 @@ window.PACIFIC = window.PACIFIC || {};
       state.mode = 'story';
       state.ending = false;
       state.detailIndex = null;
-      renderInterface();
+      renderInterface(true);
       animateView(viewForEvent(getEvent()), false);
     }
 
@@ -639,7 +646,7 @@ window.PACIFIC = window.PACIFIC || {};
       if (state.mode !== 'explore' || index < 0 || index >= events.length) return;
       state.currentIndex = index;
       state.detailIndex = null;
-      renderInterface();
+      renderInterface(true);
     }
 
     function mapScreenPoint(clientX, clientY, view) {
@@ -784,8 +791,8 @@ window.PACIFIC = window.PACIFIC || {};
 
     function onKeydown(event) {
       if (state.mode !== 'story' || state.ending || event.altKey || event.ctrlKey || event.metaKey) return;
-      const target = event.target;
-      if (target && target.closest && target.closest('input, textarea, select, [contenteditable="true"]')) return;
+      const activeElement = document.activeElement;
+      if (activeElement !== document.body && activeElement !== refs.canvas && activeElement !== state.svg) return;
       if (event.key === 'ArrowLeft') {
         event.preventDefault();
         if (state.detailIndex !== null) {

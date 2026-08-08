@@ -4,7 +4,7 @@ window.PACIFIC = window.PACIFIC || {};
 
 PACIFIC.SHIP_GROUPS = [
   { id: 'core', title: '이야기의 주인공들', tagline: '진주만과 미드웨이 이야기에 나오는 배들이에요' },
-  { id: 'more', title: '더 만나볼 배들', tagline: '용감하게 싸운 또 다른 배들' },
+  { id: 'more', title: '더 만나볼 배들', tagline: '이야기에 함께한 또 다른 배들' },
   { id: 'aircraft', title: '하늘의 친구들', tagline: '항공모함에서 날아오른 비행기들' },
   { id: 'rival', title: '상대편은 어땠을까?', tagline: '그때 일본 제국의 군대가 쓰던 것들이에요. 지금의 일본과는 달라요.' }
 ];
@@ -32,15 +32,15 @@ PACIFIC.SHIPS = [
       { label: '함께 탄 사람', value: '약 2,200명', compare: '큰 학교 두 곳의 학생 수' },
       { label: '실은 비행기', value: '약 90대' }
     ],
-    specAsOf: '1941년 무렵 기준', sourceUrl: 'https://en.wikipedia.org/wiki/USS_Enterprise_(CV-6)',
-    story: '태평양 전쟁의 거의 모든 큰 전투에 나간 미국 해군 최고의 영웅 배예요.',
+    specAsOf: '1941년 무렵', sourceUrl: 'https://www.history.navy.mil/research/histories/ship-histories/danfs/e/enterprise-cv-6-vii.html',
+    story: '태평양 전쟁의 거의 모든 큰 전투에 참가한 항공모함이에요.',
     funFacts: [
       '진주만 공격 날, 마침 바다에 나가 있어서 무사했어요.',
-      '전투 훈장(배틀 스타)을 20개나 받았어요. 미국 배 중 최고 기록이에요!',
-      '미드웨이에서 이 배의 비행기들이 큰 활약을 했어요.'
+      '전투에 참가한 것을 나타내는 배틀 스타를 20개나 받았어요. 미국 배 중 가장 많아요.',
+      '미드웨이에서 이 배의 비행기들이 큰 역할을 했어요.'
     ],
-    fate: '전쟁이 끝날 때까지 살아남아 영웅 대접을 받았어요.',
-    ttsText: '엔터프라이즈는 별명이 빅 이인 항공모함이에요. 길이는 약 251미터로 축구장 두 개 반쯤 돼요. 진주만 공격 날 바다에 나가 있어서 무사했고, 태평양 전쟁의 거의 모든 큰 전투에 나가 훈장을 스무 개나 받았어요.'
+    fate: '전쟁이 끝날 때까지 살아남은 몇 안 되는 항공모함 중 하나예요.',
+    ttsText: '엔터프라이즈는 별명이 빅 이인 항공모함이에요. 길이는 약 251미터로 축구장 두 개 반쯤 돼요. 진주만 공격 날 바다에 나가 있어서 무사했고, 태평양 전쟁의 거의 모든 큰 전투에 참가해 배틀 스타를 스무 개나 받았어요.'
   },
   {
     id: 'yorktown-cv5', group: 'core', country: 'us',
@@ -57,14 +57,14 @@ PACIFIC.SHIPS = [
       { label: '함께 탄 사람', value: '약 2,200명' },
       { label: '실은 비행기', value: '약 90대' }
     ],
-    specAsOf: '1941년 무렵 기준', sourceUrl: 'https://en.wikipedia.org/wiki/USS_Yorktown_(CV-5)',
-    story: '산호해에서 다치고도 사흘 만에 고쳐져 미드웨이로 달려간 끈질긴 배예요.',
+    specAsOf: '1941년 무렵', sourceUrl: 'https://www.history.navy.mil/content/history/nhhc/browse-by-topic/ships/aircraft-carriers/uss-yorktown.html',
+    story: '산호해에서 다치고도 사흘 만에 급히 고쳐 미드웨이로 달려간 배예요.',
     funFacts: [
-      '원래 몇 달 걸릴 수리를 사흘 만에 끝냈어요. 수리공 아저씨들 1,400여 명이 밤낮없이 일했거든요.',
-      '미드웨이에서 두 번이나 공격받고도 끝까지 버텼어요.'
+      '몇 달 걸릴 수리를 사흘 안에 바다에 나갈 수 있을 만큼만 급히 했어요. 수리공 1,400여 명이 밤낮없이 일했고, 남은 수리는 항해하면서 이어 갔어요.',
+      '미드웨이에서 두 번이나 공격받고도 오래 버텼어요.'
     ],
     fate: '미드웨이 해전에서 끝내 가라앉았어요. 1998년, 깊은 바닷속에서 다시 발견되었어요.',
-    ttsText: '요크타운은 산호해 해전에서 다치고도 사흘 만에 고쳐져 미드웨이로 달려간 끈질긴 항공모함이에요. 미드웨이에서 두 번이나 공격받고도 버텼지만 끝내 가라앉았어요. 1998년 깊은 바닷속에서 다시 발견되었어요.'
+    ttsText: '요크타운은 산호해 해전에서 다치고도 사흘 만에 급히 고쳐 미드웨이로 달려간 항공모함이에요. 남은 수리는 항해하면서 이어 갔어요. 미드웨이에서 두 번이나 공격받고도 오래 버텼지만 끝내 가라앉았어요.'
   },
   {
     id: 'hornet-cv8', group: 'core', country: 'us',
@@ -81,14 +81,14 @@ PACIFIC.SHIPS = [
       { label: '함께 탄 사람', value: '약 2,200명' },
       { label: '실은 비행기', value: '약 90대' }
     ],
-    specAsOf: '1942년 기준', sourceUrl: 'https://en.wikipedia.org/wiki/USS_Hornet_(CV-8)',
+    specAsOf: '1942년', sourceUrl: 'https://www.history.navy.mil/content/history/nhhc/browse-by-topic/ships/aircraft-carriers/uss-hornet.html',
     story: '둘리틀 공습의 커다란 육군 폭격기들을 등에 태우고 날려 보낸 배예요.',
     funFacts: [
       '호넷은 영어로 말벌이라는 뜻이에요.',
-      '갑판에 육군 폭격기 B-25를 16대나 실었어요. 항공모함 역사상 처음 있는 일이었어요.',
+      '갑판에 육군 폭격기 B-25를 16대나 실었어요. 항공모함이 그런 큰 폭격기를 실전에 날린 건 처음이었어요.',
       '미드웨이 해전에도 참가했어요.'
     ],
-    fate: '1942년 10월 산타크루즈 해전에서 가라앉았어요. 태어난 지 딱 1년 만이었지만, 전설이 되었어요.',
+    fate: '1942년 10월 산타크루즈 해전에서 가라앉았어요. 태어난 지 1년이 조금 지났을 때였어요.',
     ttsText: '호넷은 말벌이라는 뜻의 항공모함이에요. 둘리틀 공습 때 커다란 육군 폭격기 열여섯 대를 등에 태우고 날려 보냈어요. 미드웨이 해전에도 참가했지만, 1942년 10월 산타크루즈 해전에서 가라앉았어요.'
   },
   {
@@ -106,8 +106,8 @@ PACIFIC.SHIPS = [
       { label: '함께 탄 사람', value: '약 2,800명' },
       { label: '실은 비행기', value: '약 78대' }
     ],
-    specAsOf: '1941년 기준', sourceUrl: 'https://en.wikipedia.org/wiki/USS_Lexington_(CV-2)',
-    story: '미국에서 가장 오래된 큰 항공모함 중 하나로, 모두가 사랑한 배였어요.',
+    specAsOf: '1941년', sourceUrl: 'https://www.history.navy.mil/content/history/nhhc/our-collections/photography/us-navy-ships/lexington-cv-2.html',
+    story: '미국에서 가장 오래된 큰 항공모함 중 하나로, 사람들이 아끼던 배였어요.',
     funFacts: [
       '원래 순양전함으로 만들다가 도중에 항공모함으로 바뀌었어요.',
       '1929년 겨울, 가뭄으로 전기가 부족해진 터코마 시에 한 달 동안 배의 발전기로 전기를 보내 주었어요!'
@@ -130,7 +130,7 @@ PACIFIC.SHIPS = [
       { label: '함께 탄 사람', value: '약 1,500명' },
       { label: '큰 대포', value: '14인치 주포 12문', compare: '포탄 하나가 아이 몸무게의 20배!' }
     ],
-    specAsOf: '1941년 기준', sourceUrl: 'https://en.wikipedia.org/wiki/USS_Arizona_(BB-39)',
+    specAsOf: '1941년', sourceUrl: 'https://en.wikipedia.org/wiki/USS_Arizona_(BB-39)',
     story: '진주만에서 가장 큰 아픔을 겪은 전함이에요. 지금은 평화를 지키자는 약속의 상징이 되었어요.',
     funFacts: [
       '1916년에 태어난, 당시로선 아주 큰 전함이었어요.',
@@ -154,7 +154,7 @@ PACIFIC.SHIPS = [
       { label: '함께 탄 사람', value: '약 1,500명 (전시 기준)' },
       { label: '큰 대포', value: '14인치 주포 10문' }
     ],
-    specAsOf: '1941년 기준', sourceUrl: 'https://en.wikipedia.org/wiki/USS_Nevada_(BB-36)',
+    specAsOf: '1941년', sourceUrl: 'https://en.wikipedia.org/wiki/USS_Nevada_(BB-36)',
     story: '진주만 공격 속에서 유일하게 움직여 바다로 나아가려 한 용감한 전함이에요.',
     funFacts: [
       '진주만에서 폭탄을 맞으면서도 항구를 빠져나가려고 끝까지 달렸어요.',
@@ -178,7 +178,7 @@ PACIFIC.SHIPS = [
       { label: '함께 탄 사람', value: '약 2,700명 (전시 기준)' },
       { label: '큰 대포', value: '16인치 주포 9문', compare: '포탄이 30km 넘게 날아가요' }
     ],
-    specAsOf: '1945년 기준', sourceUrl: 'https://en.wikipedia.org/wiki/USS_Missouri_(BB-63)',
+    specAsOf: '1945년', sourceUrl: 'https://en.wikipedia.org/wiki/USS_Missouri_(BB-63)',
     story: '전쟁의 마지막 날, 갑판 위에서 평화의 약속이 이루어진 특별한 전함이에요.',
     funFacts: [
       '1945년 9월 2일, 이 배의 갑판에서 일본 제국의 항복 문서 서명식이 열렸어요.',
@@ -202,7 +202,7 @@ PACIFIC.SHIPS = [
       { label: '함께 탄 사람', value: '약 90명' },
       { label: '특별한 점', value: '갑판에 6인치 대포가 2문', compare: '잠수함인데 대포가 커요' }
     ],
-    specAsOf: '1942년 기준', sourceUrl: 'https://en.wikipedia.org/wiki/USS_Nautilus_(SS-168)',
+    specAsOf: '1942년', sourceUrl: 'https://en.wikipedia.org/wiki/USS_Nautilus_(SS-168)',
     story: '미드웨이 해전의 숨은 공로자예요. 이 잠수함 덕분에 미군이 일본 함대를 찾아냈거든요.',
     funFacts: [
       '미드웨이에서 일본 함대를 공격하려다 구축함 아라시에게 쫓겼어요.',
@@ -229,15 +229,15 @@ PACIFIC.SHIPS = [
       { label: '함께 탄 사람', value: '약 900명' },
       { label: '큰 대포', value: '8인치 주포 9문' }
     ],
-    specAsOf: '1942년 기준', sourceUrl: 'https://en.wikipedia.org/wiki/USS_San_Francisco_(CA-38)',
+    specAsOf: '1942년', sourceUrl: 'https://en.wikipedia.org/wiki/USS_San_Francisco_(CA-38)',
     story: '과달카날의 캄캄한 밤바다에서 앞장서 싸운 순양함이에요.',
     funFacts: [
       '1942년 11월 과달카날 밤 해전에서 큰 상처를 입고도 끝까지 싸웠어요.',
-      '전투 훈장을 17개나 받았어요.',
+      '전투에 참가한 것을 나타내는 배틀 스타를 17개나 받았어요.',
       '고향 샌프란시스코의 바닷가 언덕에 이 배의 기념물이 있어요.'
     ],
     fate: '상처를 이겨내고 전쟁이 끝날 때까지 싸웠어요.',
-    ttsText: '샌프란시스코는 과달카날의 캄캄한 밤바다에서 앞장서 싸운 순양함이에요. 큰 상처를 입고도 끝까지 싸워 전투 훈장을 열일곱 개나 받았어요.'
+    ttsText: '샌프란시스코는 과달카날의 캄캄한 밤바다에서 앞장서 싸운 순양함이에요. 큰 상처를 입고도 끝까지 싸워 배틀 스타를 열일곱 개나 받았어요.'
   },
   {
     id: 'hammann-dd412', group: 'more', country: 'us',
@@ -254,14 +254,14 @@ PACIFIC.SHIPS = [
       { label: '함께 탄 사람', value: '약 240명 (전시 기준)' },
       { label: '대포', value: '5인치 포 4문' }
     ],
-    specAsOf: '1942년 기준', sourceUrl: 'https://en.wikipedia.org/wiki/USS_Hammann_(DD-412)',
+    specAsOf: '1942년', sourceUrl: 'https://en.wikipedia.org/wiki/USS_Hammann_(DD-412)',
     story: '미드웨이에서 다친 요크타운의 곁을 끝까지 지킨 작은 구축함이에요.',
     funFacts: [
       '구축함은 큰 배들을 지키는 작고 빠른 경호원 같은 배예요.',
       '다친 요크타운을 구하는 작업을 돕느라 바로 옆에 붙어 있었어요.'
     ],
-    fate: '1942년 6월 6일, 요크타운 곁에서 어뢰에 맞아 함께 바다에 잠들었어요. 친구를 지킨 용감한 배로 기억돼요.',
-    ttsText: '해먼은 미드웨이에서 다친 요크타운의 곁을 끝까지 지킨 작은 구축함이에요. 요크타운을 구하는 작업을 돕다가 어뢰에 맞아 함께 바다에 잠들었어요. 친구를 지킨 용감한 배로 기억돼요.'
+    fate: '1942년 6월 6일, 요크타운 곁에서 어뢰에 맞아 함께 바다에 잠들었어요. 친구 곁을 끝까지 지킨 배예요.',
+    ttsText: '해먼은 미드웨이에서 다친 요크타운의 곁을 끝까지 지킨 작은 구축함이에요. 요크타운을 구하는 작업을 돕다가 어뢰에 맞아 함께 바다에 잠들었어요.'
   },
 
   // ===== 하늘의 친구들 (aircraft) =====
@@ -280,7 +280,7 @@ PACIFIC.SHIPS = [
       { label: '타는 사람', value: '2명 (조종사, 뒤에 사수)' },
       { label: '싣는 폭탄', value: '최대 약 1톤' }
     ],
-    specAsOf: '1942년 기준', sourceUrl: 'https://en.wikipedia.org/wiki/Douglas_SBD_Dauntless',
+    specAsOf: '1942년', sourceUrl: 'https://en.wikipedia.org/wiki/Douglas_SBD_Dauntless',
     story: '하늘 높은 곳에서 화살처럼 내리꽂히며 폭탄을 떨어뜨리는, 미드웨이의 주인공이에요.',
     funFacts: [
       '돈틀리스는 "겁이 없다"는 뜻이에요.',
@@ -305,14 +305,14 @@ PACIFIC.SHIPS = [
       { label: '타는 사람', value: '1명' },
       { label: '무기', value: '기관총 6정' }
     ],
-    specAsOf: '1942년 기준', sourceUrl: 'https://en.wikipedia.org/wiki/Grumman_F4F_Wildcat',
+    specAsOf: '1942년', sourceUrl: 'https://en.wikipedia.org/wiki/Grumman_F4F_Wildcat',
     story: '들고양이라는 이름처럼 통통하지만 아주 튼튼한 전투기예요.',
     funFacts: [
       '제로센보다 느렸지만, 튼튼한 몸과 두 대씩 짝지어 싸우는 작전으로 맞섰어요.',
-      '조종사를 지키는 두꺼운 철판이 있어서 "날아다니는 방패"라고도 불렸어요.'
+      '조종사를 지키는 두꺼운 방호판과 튼튼한 몸을 가지고 있어서, 한 번 맞아도 잘 버텼어요.'
     ],
     fate: '전쟁 초반의 어려운 시기를 튼튼하게 버텨 준 고마운 전투기예요.',
-    ttsText: '에프포에프 와일드캣은 들고양이라는 이름처럼 통통하지만 아주 튼튼한 전투기예요. 제로센보다 느렸지만, 두 대씩 짝지어 싸우는 작전으로 용감하게 맞섰어요.'
+    ttsText: '에프포에프 와일드캣은 들고양이라는 이름처럼 통통하지만 아주 튼튼한 전투기예요. 제로센보다 느렸지만, 두 대씩 짝지어 싸우는 작전으로 맞섰어요.'
   },
   {
     id: 'tbd-devastator', group: 'aircraft', country: 'us',
@@ -329,7 +329,7 @@ PACIFIC.SHIPS = [
       { label: '타는 사람', value: '3명' },
       { label: '무기', value: '어뢰(물속 폭탄) 1발' }
     ],
-    specAsOf: '1942년 기준', sourceUrl: 'https://en.wikipedia.org/wiki/Douglas_TBD_Devastator',
+    specAsOf: '1942년', sourceUrl: 'https://en.wikipedia.org/wiki/Douglas_TBD_Devastator',
     story: '바다에 낮게 붙어 날며 어뢰를 떨어뜨리는 비행기예요. 뇌격기라고 불러요.',
     funFacts: [
       '어뢰를 쏘려면 적 앞에서 낮고 똑바로 날아야 해서 아주 위험했어요.',
@@ -353,7 +353,7 @@ PACIFIC.SHIPS = [
       { label: '타는 사람', value: '5명' },
       { label: '특별한 점', value: '해군이 아닌 육군 비행기예요' }
     ],
-    specAsOf: '1942년 기준', sourceUrl: 'https://en.wikipedia.org/wiki/North_American_B-25_Mitchell',
+    specAsOf: '1942년', sourceUrl: 'https://en.wikipedia.org/wiki/North_American_B-25_Mitchell',
     story: '원래 땅에서만 뜨는 육군 폭격기인데, 딱 한 번 항공모함에서 날아올라 역사를 만들었어요.',
     funFacts: [
       '둘리틀 공습 때 호넷의 짧은 갑판에서 아슬아슬하게 이륙했어요.',
@@ -379,14 +379,14 @@ PACIFIC.SHIPS = [
       { label: '함께 탄 사람', value: '약 1,600명' },
       { label: '실은 비행기', value: '약 66대' }
     ],
-    specAsOf: '1941년 기준', sourceUrl: 'https://en.wikipedia.org/wiki/Japanese_aircraft_carrier_Akagi',
+    specAsOf: '1941년', sourceUrl: 'https://en.wikipedia.org/wiki/Japanese_aircraft_carrier_Akagi',
     story: '진주만 공격 함대의 대장 배(기함)였던 큰 항공모함이에요.',
     funFacts: [
       '이름은 일본의 아카기산에서 왔어요. "붉은 성"이라는 뜻이에요.',
       '연기가 갑판을 방해하지 않도록 굴뚝이 아래로 휘어져 있었어요.'
     ],
-    fate: '미드웨이 해전에서 폭탄에 맞아 가라앉았어요.',
-    ttsText: '아카기는 진주만 공격 함대의 대장 배였던 일본 제국의 큰 항공모함이에요. 미드웨이 해전에서 폭탄에 맞아 가라앉았어요.'
+    fate: '미드웨이 해전에서 폭격으로 크게 부서진 뒤 바다에 가라앉았어요.',
+    ttsText: '아카기는 진주만 공격 함대의 대장 배였던 일본 제국의 큰 항공모함이에요. 미드웨이 해전에서 폭격으로 크게 부서진 뒤 바다에 가라앉았어요.'
   },
   {
     id: 'hiryu', group: 'rival', country: 'jp',
@@ -403,14 +403,14 @@ PACIFIC.SHIPS = [
       { label: '함께 탄 사람', value: '약 1,100명' },
       { label: '실은 비행기', value: '약 57대' }
     ],
-    specAsOf: '1942년 기준', sourceUrl: 'https://en.wikipedia.org/wiki/Japanese_aircraft_carrier_Hiry%C5%AB',
+    specAsOf: '1942년', sourceUrl: 'https://en.wikipedia.org/wiki/Japanese_aircraft_carrier_Hiry%C5%AB',
     story: '"나는 용"이라는 이름의 빠른 항공모함이에요. 미드웨이에서 마지막까지 남아 반격했어요.',
     funFacts: [
       '미드웨이에서 혼자 남아 요크타운에 두 번이나 반격을 했어요.',
       '이름 그대로 함대에서 가장 날쌘 항공모함 중 하나였어요.'
     ],
-    fate: '미드웨이 해전에서 다른 항공모함들과 함께 가라앉았어요.',
-    ttsText: '히류는 나는 용이라는 이름의 빠른 일본 항공모함이에요. 미드웨이에서 혼자 남아 반격했지만, 결국 가라앉았어요.'
+    fate: '미드웨이 해전에서 폭격으로 크게 부서진 뒤 가라앉았어요.',
+    ttsText: '히류는 나는 용이라는 이름의 빠른 일본 제국 항공모함이에요. 미드웨이에서 혼자 남아 반격했지만, 폭격으로 크게 부서진 뒤 가라앉았어요.'
   },
   {
     id: 'zero-a6m', group: 'rival', country: 'jp',
@@ -427,15 +427,15 @@ PACIFIC.SHIPS = [
       { label: '타는 사람', value: '1명' },
       { label: '특별한 점', value: '아주 가볍고 멀리 날아요' }
     ],
-    specAsOf: '1942년 기준', sourceUrl: 'https://en.wikipedia.org/wiki/Mitsubishi_A6M_Zero',
+    specAsOf: '1942년', sourceUrl: 'https://en.wikipedia.org/wiki/Mitsubishi_A6M_Zero',
     story: '전쟁 초반 하늘을 주름잡던, 가볍고 빙글빙글 잘 도는 전투기예요.',
     funFacts: [
       '몸을 가볍게 만들어서 누구보다 잘 돌고 멀리 날 수 있었어요.',
-      '대신 조종사를 지키는 철판이 얇아서, 한 번 맞으면 약했어요.',
+      '대신 무게를 줄이려고 조종사를 지키는 방호판과 불이 잘 번지지 않게 하는 연료탱크 장치를 넣지 않아서, 한 번 맞으면 약했어요.',
       '미국 조종사들은 제로센과 빙글빙글 도는 싸움을 피하는 작전을 만들었어요.'
     ],
     fate: '전쟁 후반에는 미국의 새 전투기들에게 점점 밀리게 되었어요.',
-    ttsText: '제로센은 전쟁 초반 하늘을 주름잡던 일본의 가벼운 전투기예요. 잘 돌고 멀리 날았지만, 조종사를 지키는 철판이 얇아서 한 번 맞으면 약했어요.'
+    ttsText: '제로센은 전쟁 초반 하늘을 주름잡던 일본 제국의 가벼운 전투기예요. 잘 돌고 멀리 날았지만, 무게를 줄이려고 조종사를 지키는 방호판과 연료탱크를 보호하는 장치를 넣지 않아서 한 번 맞으면 약했어요.'
   },
   {
     id: 'yamato', group: 'rival', country: 'jp',
@@ -449,10 +449,10 @@ PACIFIC.SHIPS = [
     specList: [
       { label: '길이', value: '약 263미터', compare: '축구장 2개 반!' },
       { label: '빠르기', value: '27노트 (시속 약 50km)' },
-      { label: '함께 탄 사람', value: '약 3,000명' },
+      { label: '함께 탄 사람', value: '약 2,500명' },
       { label: '큰 대포', value: '46cm 주포 9문', compare: '역사상 가장 큰 배 대포!' }
     ],
-    specAsOf: '1941년 기준', sourceUrl: 'https://en.wikipedia.org/wiki/Japanese_battleship_Yamato',
+    specAsOf: '1941년', sourceUrl: 'https://yamato-museum.com/en/',
     story: '역사상 가장 큰 전함이에요. 하지만 시대는 이미 항공모함의 것이 되어 있었어요.',
     funFacts: [
       '대포알 하나 무게가 약 1.5톤! 작은 자동차만큼 무거워요.',

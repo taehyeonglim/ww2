@@ -9,6 +9,7 @@ window.PACIFIC = window.PACIFIC || {};
   var groupRoot = document.getElementById('fleet-groups');
   var modal = document.getElementById('ship-dialog');
   var lastTrigger = null;
+  var inertBackground = [];
 
   if (!groupRoot) {
     return;
@@ -59,6 +60,66 @@ window.PACIFIC = window.PACIFIC || {};
     PACIFIC.util.bindTts(modal);
   }
 
+  function setBackgroundInert(isInert) {
+    if (isInert) {
+      inertBackground = Array.prototype.slice.call(document.querySelectorAll('body > header, body > main, body > footer')).map(function (element) {
+        return {
+          element: element,
+          hadAttribute: element.hasAttribute('inert'),
+          propertyValue: element.inert
+        };
+      });
+      inertBackground.forEach(function (item) {
+        item.element.inert = true;
+        item.element.setAttribute('inert', '');
+      });
+      return;
+    }
+
+    inertBackground.forEach(function (item) {
+      item.element.inert = item.propertyValue;
+      if (item.hadAttribute) {
+        item.element.setAttribute('inert', '');
+      } else {
+        item.element.removeAttribute('inert');
+      }
+    });
+    inertBackground = [];
+  }
+
+  function getModalFocusables() {
+    if (!modal) {
+      return [];
+    }
+    return Array.prototype.slice.call(modal.querySelectorAll(
+      'a[href], button:not([disabled]), input:not([disabled]):not([type="hidden"]), select:not([disabled]), textarea:not([disabled]), [contenteditable="true"], [tabindex]:not([tabindex="-1"])'
+    )).filter(function (element) {
+      return !element.hidden && element.getAttribute('aria-hidden') !== 'true';
+    });
+  }
+
+  function trapModalFocus(event) {
+    if (!modal || modal.hidden || event.key !== 'Tab') {
+      return;
+    }
+
+    var focusables = getModalFocusables();
+    if (!focusables.length) {
+      event.preventDefault();
+      return;
+    }
+
+    var first = focusables[0];
+    var last = focusables[focusables.length - 1];
+    if (event.shiftKey && (document.activeElement === first || !modal.contains(document.activeElement))) {
+      event.preventDefault();
+      last.focus();
+    } else if (!event.shiftKey && (document.activeElement === last || !modal.contains(document.activeElement))) {
+      event.preventDefault();
+      first.focus();
+    }
+  }
+
   function openDetail(ship, trigger) {
     if (!modal || !ship) {
       return;
@@ -66,6 +127,7 @@ window.PACIFIC = window.PACIFIC || {};
     lastTrigger = trigger;
     renderDetail(ship);
     modal.hidden = false;
+    setBackgroundInert(true);
     document.body.classList.add('modal-open');
     if (typeof window.requestAnimationFrame === 'function') {
       window.requestAnimationFrame(function () {
@@ -86,11 +148,13 @@ window.PACIFIC = window.PACIFIC || {};
     }
     modal.classList.remove('is-open');
     modal.hidden = true;
+    setBackgroundInert(false);
     document.body.classList.remove('modal-open');
     PACIFIC.tts.stop();
-    if (lastTrigger) {
+    if (lastTrigger && document.contains(lastTrigger)) {
       lastTrigger.focus();
     }
+    lastTrigger = null;
   }
 
   renderGroups();
@@ -115,7 +179,9 @@ window.PACIFIC = window.PACIFIC || {};
     document.addEventListener('keydown', function (event) {
       if (event.key === 'Escape' && !modal.hidden) {
         closeDetail();
+        return;
       }
+      trapModalFocus(event);
     });
   }
 
@@ -133,6 +199,10 @@ window.PACIFIC = window.PACIFIC || {};
   });
   var selectedTarget = compares[0];
 
+  function isAircraft(ship) {
+    return ship.group === 'aircraft' || /기$/.test(ship.type || '');
+  }
+
   function iconString(emoji, lengthM) {
     var total = Math.min(30, Math.max(1, Math.ceil(lengthM / 12)));
     var result = emoji.repeat(total);
@@ -144,10 +214,20 @@ window.PACIFIC = window.PACIFIC || {};
 
   function renderCompareButtons() {
     if (compareShips) {
-      compareShips.innerHTML = ships.filter(function (ship) {
+      var comparableShips = ships.filter(function (ship) {
         return typeof ship.lengthM === 'number';
-      }).map(function (ship) {
-        return '<button class="btn compare-ship-chip" type="button" data-compare-ship="' + ship.id + '" aria-pressed="' + (selectedShip && selectedShip.id === ship.id) + '">' + ship.name + '</button>';
+      });
+      var shipGroups = [
+        { label: '배', items: comparableShips.filter(function (ship) { return !isAircraft(ship); }) },
+        { label: '비행기', items: comparableShips.filter(isAircraft) }
+      ];
+      compareShips.innerHTML = shipGroups.filter(function (group) {
+        return group.items.length;
+      }).map(function (group) {
+        var buttons = group.items.map(function (ship) {
+          return '<button class="btn compare-ship-chip" type="button" data-compare-ship="' + ship.id + '" aria-pressed="' + (selectedShip && selectedShip.id === ship.id) + '">' + ship.name + '</button>';
+        }).join('');
+        return '<div class="compare-ship-group" role="group" aria-label="' + group.label + '"><span class="compare-ship-group-label">' + group.label + '</span><div class="compare-ship-group-options">' + buttons + '</div></div>';
       }).join('');
     }
     if (compareTargets) {
@@ -164,7 +244,7 @@ window.PACIFIC = window.PACIFIC || {};
     var scale = Math.max(selectedShip.lengthM, selectedTarget.lengthM, 1);
     shipBar.style.width = (selectedShip.lengthM / scale * 100) + '%';
     targetBar.style.width = (selectedTarget.lengthM / scale * 100) + '%';
-    shipBar.innerHTML = '<span aria-hidden="true">' + iconString('🚢', selectedShip.lengthM) + '</span>';
+    shipBar.innerHTML = '<span aria-hidden="true">' + iconString(isAircraft(selectedShip) ? '✈️' : '🚢', selectedShip.lengthM) + '</span>';
     targetBar.innerHTML = '<span aria-hidden="true">' + iconString(selectedTarget.emoji, selectedTarget.lengthM) + '</span>';
     shipBarLabel.innerHTML = selectedShip.name + '<small>' + selectedShip.lengthM + 'm</small>';
     targetBarLabel.innerHTML = selectedTarget.label + '<small>' + selectedTarget.lengthM + 'm</small>';
@@ -172,6 +252,11 @@ window.PACIFIC = window.PACIFIC || {};
     targetBar.parentElement.setAttribute('aria-label', selectedTarget.label + ' ' + selectedTarget.lengthM + '미터');
 
     var ratio = selectedShip.lengthM / selectedTarget.lengthM;
+    if (ratio < 0.5) {
+      compareSentence.textContent = selectedTarget.label + '은 ' + selectedShip.name + ' 약 ' + Math.round(selectedTarget.lengthM / selectedShip.lengthM) + '대를 이은 길이예요!';
+      return;
+    }
+
     var rounded = ratio >= 2 ? Math.round(ratio) : ratio.toFixed(1);
     var unit = selectedTarget.id === 'bus' ? '대' : '개';
     compareSentence.textContent = ratio >= 2

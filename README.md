@@ -33,7 +33,8 @@ python3 -m http.server 8000
 - 기획·콘텐츠·검수: Claude Fable 5 + GPT-5.6-Sol
 - 코드 구현: GPT-5.6-Terra(지도), GPT-5.6-Luna(도감·퀴즈·홈)
 - 일러스트: gpt-image 계열 생성, 역사 사진: 퍼블릭 도메인(출처: [CREDITS.md](CREDITS.md))
-- 역사 내용은 미 해군 역사유산사령부(history.navy.mil) 자료 기준으로 검증했습니다.
+- 역사 내용은 미 해군 역사유산사령부(history.navy.mil), 미 국립공원관리청(NPS) 등 1차 기관 자료와 위키백과를 교차 확인했습니다. 함선별 대표 출처는 `js/data/ships.js`의 `sourceUrl`에 있습니다.
+- 8세 눈높이를 위해 사건을 단순화했지만, 전쟁 미화·특정 국가 비하를 피하고 민간인 피해와 평화의 가치를 함께 담으려 했습니다.
 
 ## 라이선스
 

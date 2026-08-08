@@ -35,7 +35,7 @@ window.PACIFIC = window.PACIFIC || {};
     app.innerHTML = '<section class="card quiz-start" aria-labelledby="quiz-title">' +
       '<div class="quiz-start-icon" aria-hidden="true">⭐</div>' +
       '<p class="quiz-kicker">태평양 대작전</p>' +
-      '<h1 class="quiz-title" id="quiz-title">역사 퀴즈</h1>' +
+      '<h1 class="quiz-title" id="quiz-title" tabindex="-1">역사 퀴즈</h1>' +
       '<p class="quiz-start-message">7문제를 풀고 평화 탐험가 배지를 받아요!</p>' +
       '<button class="btn btn-primary btn-big" type="button" data-action="start">시작하기</button>' +
       '<p class="quiz-best">최고 기록: ' + getBest() + '/' + questions.length + '</p>' +
@@ -52,7 +52,7 @@ window.PACIFIC = window.PACIFIC || {};
       '<span class="quiz-dots">' + dots + '</span><span>' + (index + 1) + '/' + questions.length + '</span></div>';
   }
 
-  function renderQuestion() {
+  function renderQuestion(shouldFocus) {
     var question = questions[index];
     answered = false;
     var image = question.img ? '<img class="quiz-question-image" src="./' + question.img + '" alt="' + question.imgAlt + '" width="800" height="600" loading="lazy">' : '';
@@ -62,9 +62,9 @@ window.PACIFIC = window.PACIFIC || {};
 
     app.innerHTML = '<section class="card quiz-question-card" aria-labelledby="quiz-question-title">' +
       renderProgress() + '<p class="quiz-question-number">' + (index + 1) + '번째 문제</p>' +
-      '<h1 class="quiz-question" id="quiz-question-title">' + question.question + '</h1>' + image +
+      '<h1 class="quiz-question" id="quiz-question-title" tabindex="-1">' + question.question + '</h1>' + image +
       '<div class="quiz-choices" role="group" aria-label="선택지">' + choices + '</div>' +
-      '<div class="quiz-feedback" data-feedback hidden><p class="quiz-feedback-label" data-feedback-label></p><p class="quiz-feedback-text" data-feedback-text></p></div>' +
+      '<div class="quiz-feedback" data-feedback aria-live="polite" hidden><p class="quiz-feedback-label" data-feedback-label></p><p class="quiz-feedback-text" data-feedback-text></p></div>' +
       '<button class="btn btn-primary btn-big quiz-next" type="button" data-action="next" hidden>' + (index === questions.length - 1 ? '결과 보기' : '다음 문제') + '</button>' +
       '</section>';
 
@@ -74,6 +74,9 @@ window.PACIFIC = window.PACIFIC || {};
       });
     });
     app.querySelector('[data-action="next"]').addEventListener('click', nextQuestion);
+    if (shouldFocus) {
+      app.querySelector('#quiz-question-title').focus();
+    }
   }
 
   function gradeQuestion(choiceIndex) {
@@ -112,31 +115,34 @@ window.PACIFIC = window.PACIFIC || {};
       return;
     }
     if (index === questions.length - 1) {
-      renderComplete();
+      renderComplete(true);
       return;
     }
     index += 1;
-    renderQuestion();
+    renderQuestion(true);
   }
 
   function startQuiz() {
     index = 0;
     score = 0;
-    renderQuestion();
+    renderQuestion(true);
   }
 
-  function renderComplete() {
+  function renderComplete(shouldFocus) {
     var best = Math.max(getBest(), score);
     saveBest(best);
     var perfectClass = score === questions.length ? ' perfect' : '';
     app.innerHTML = '<section class="card quiz-complete' + perfectClass + '" aria-labelledby="quiz-complete-title">' +
-      '<p class="quiz-kicker">완료!</p><h1 class="quiz-title" id="quiz-complete-title">퀴즈를 다 풀었어요</h1>' +
+      '<p class="quiz-kicker">완료!</p><h1 class="quiz-title" id="quiz-complete-title" tabindex="-1">퀴즈를 다 풀었어요</h1>' +
       '<p class="quiz-score" aria-label="' + questions.length + '문제 중 ' + score + '문제 정답">' + score + '/' + questions.length + '</p>' +
       '<div class="quiz-badge"><div class="quiz-badge-emoji" aria-hidden="true">' + badge.emoji + '</div><h2 class="quiz-badge-name">' + badge.name + '</h2><p class="quiz-badge-message">' + badge.message + '</p></div>' +
       '<p class="quiz-best">최고 기록: ' + best + '/' + questions.length + '</p>' +
       '<div class="quiz-complete-actions"><button class="btn btn-primary btn-big" type="button" data-action="restart">다시 풀기</button><a class="btn btn-ghost btn-big" href="./map.html">지도로 가기</a></div>' +
       '</section>';
     app.querySelector('[data-action="restart"]').addEventListener('click', startQuiz);
+    if (shouldFocus) {
+      app.querySelector('#quiz-complete-title').focus();
+    }
   }
 
   renderStart();
