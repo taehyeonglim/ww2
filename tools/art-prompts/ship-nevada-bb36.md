@@ -1,0 +1,3 @@
+Children's history picture-book illustration, soft flat vector style with thick clean warm-gray outlines. Muted pastel palette: powder-blue sea, soft cream sky, warm sand accents. Simple rounded shapes, minimal detail, calm gentle serious-but-friendly mood (this is a respectful history book for kids, not a party cartoon). Full side profile view, subject centered and filling most of the frame, floating on calm light-blue water with a few small soft wave curls, two or three soft cloud shapes. Even soft daylight, no dramatic shadows. Absolutely no text, no letters, no numbers, no watermark, no national flags or flag symbols, no people.
+
+Subject: an American old battleship — gray hull, two sturdy tripod masts, one funnel, large gun turrets at bow and stern.

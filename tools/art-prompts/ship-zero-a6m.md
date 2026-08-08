@@ -1,0 +1,3 @@
+Children's history picture-book illustration, soft flat vector style with thick clean warm-gray outlines. Muted pastel palette, soft cream-blue sky with two or three soft cloud shapes and a faint pale sea horizon line low in the frame. Simple rounded shapes, minimal detail, calm gentle serious-but-friendly mood. Full side profile view of the airplane flying, centered, filling most of the frame. Even soft daylight. Absolutely no text, no letters, no numbers, no watermark, no flags (except markings described), no people visible.
+
+Subject: a light warm-gray single-engine Japanese WW2 fighter — slim rounded body, rounded engine cowling, one small plain red circle marking on the fuselage side (a simple flat red dot, nothing else), long slim wings.
