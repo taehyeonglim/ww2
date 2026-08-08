@@ -3,12 +3,13 @@
   --sea: #CDE8F4;          /* 바다 배경 */
   --sea-deep: #A8D4E8;     /* 바다 진한 부분/테두리 */
   --land: #EFE7C8;         /* 육지 */
-  --land-line: #D6CBA3;    /* 해안선 */
+  --land-line: #8A7A52;    /* 해안선 */
   --paper: #FFFDF7;        /* 카드·페이지 배경 */
   --ink: #33415C;          /* 본문 텍스트 */
   --ink-soft: #556088;     /* 보조 텍스트 */
   --navy: #2C5F8A;         /* 미군 표시(파랑) */
   --imperial: #B85C50;     /* 일본 제국군 표시(붉은 벽돌색, 선명한 빨강 금지) */
+  --imperial-text: #9E4A3F; /* 작은 붉은 글씨 */
   --accent: #F2A65A;       /* 포인트 주황 */
   --good: #7FB069;         /* 정답/긍정 */
   --star: #F6C453;         /* 별·배지 */
@@ -71,8 +72,9 @@ img {
 }
 
 :focus-visible {
-  outline: 4px solid var(--accent);
+  outline: 3px solid var(--navy);
   outline-offset: 3px;
+  box-shadow: 0 0 0 5px var(--paper) !important;
 }
 
 [hidden] {
@@ -327,9 +329,13 @@ main {
 
 .home-subtitle {
   margin: 12px 0 16px;
-  color: var(--imperial);
+  color: var(--imperial-text);
   font-family: var(--font-display);
   font-size: clamp(1.4rem, 3vw, 2rem);
+}
+
+.page-map .detail-kicker {
+  color: var(--imperial-text);
 }
 
 .home-intro {

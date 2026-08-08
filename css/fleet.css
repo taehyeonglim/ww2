@@ -1,4 +1,4 @@
-.fleet-page {
+.page-fleet {
   background:
     radial-gradient(circle at 92% 12%, rgba(255, 255, 255, .62), transparent 22rem),
     var(--sea);
@@ -352,7 +352,9 @@ body.modal-open {
 }
 
 .compare-ship-chip[aria-pressed="true"],
-.compare-target[aria-pressed="true"] {
+.compare-target[aria-pressed="true"],
+.compare-ship-chip.is-selected,
+.compare-target.is-selected {
   border-color: var(--navy);
   background: var(--sea);
   box-shadow: inset 0 0 0 2px var(--navy);
@@ -408,7 +410,7 @@ body.modal-open {
 
 .compare-bar-fill {
   display: flex;
-  min-width: 50px;
+  position: relative;
   height: 50px;
   align-items: center;
   overflow: hidden;
@@ -428,6 +430,36 @@ body.modal-open {
 .compare-bar-fill.target {
   background: var(--accent);
   color: var(--ink);
+}
+
+.compare-bar-fill.is-tiny {
+  padding: 0;
+  background: transparent;
+}
+
+.compare-bar-fill.is-tiny > span {
+  display: none;
+}
+
+.compare-bar-fill.is-tiny::after {
+  position: absolute;
+  top: 50%;
+  right: 0;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  content: '';
+  transform: translateY(-50%);
+}
+
+.compare-bar-fill.is-tiny.ship::after {
+  border: 2px solid var(--paper);
+  background: var(--navy);
+}
+
+.compare-bar-fill.is-tiny.target::after {
+  border: 2px solid var(--ink);
+  background: var(--accent);
 }
 
 .compare-sentence {

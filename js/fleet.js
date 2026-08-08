@@ -198,6 +198,7 @@ window.PACIFIC = window.PACIFIC || {};
     return typeof ship.lengthM === 'number';
   });
   var selectedTarget = compares[0];
+  var tinyBarRatio = 0.08;
 
   function isAircraft(ship) {
     return ship.group === 'aircraft' || /기$/.test(ship.type || '');
@@ -221,19 +222,62 @@ window.PACIFIC = window.PACIFIC || {};
         { label: '배', items: comparableShips.filter(function (ship) { return !isAircraft(ship); }) },
         { label: '비행기', items: comparableShips.filter(isAircraft) }
       ];
-      compareShips.innerHTML = shipGroups.filter(function (group) {
+      shipGroups.filter(function (group) {
         return group.items.length;
-      }).map(function (group) {
-        var buttons = group.items.map(function (ship) {
-          return '<button class="btn compare-ship-chip" type="button" data-compare-ship="' + ship.id + '" aria-pressed="' + (selectedShip && selectedShip.id === ship.id) + '">' + ship.name + '</button>';
-        }).join('');
-        return '<div class="compare-ship-group" role="group" aria-label="' + group.label + '"><span class="compare-ship-group-label">' + group.label + '</span><div class="compare-ship-group-options">' + buttons + '</div></div>';
-      }).join('');
+      }).forEach(function (group) {
+        var groupElement = document.createElement('div');
+        groupElement.className = 'compare-ship-group';
+        groupElement.setAttribute('role', 'group');
+        groupElement.setAttribute('aria-label', group.label);
+
+        var labelElement = document.createElement('span');
+        labelElement.className = 'compare-ship-group-label';
+        labelElement.textContent = group.label;
+        groupElement.appendChild(labelElement);
+
+        var optionsElement = document.createElement('div');
+        optionsElement.className = 'compare-ship-group-options';
+        group.items.forEach(function (ship) {
+          var button = document.createElement('button');
+          button.className = 'btn compare-ship-chip';
+          button.type = 'button';
+          button.dataset.compareShip = ship.id;
+          button.setAttribute('aria-pressed', String(Boolean(selectedShip && selectedShip.id === ship.id)));
+          button.textContent = ship.name;
+          optionsElement.appendChild(button);
+        });
+        groupElement.appendChild(optionsElement);
+        compareShips.appendChild(groupElement);
+      });
     }
     if (compareTargets) {
-      compareTargets.innerHTML = compares.map(function (target) {
-        return '<button class="compare-target" type="button" data-compare-target="' + target.id + '" aria-pressed="' + (selectedTarget && selectedTarget.id === target.id) + '">' + target.emoji + ' ' + target.label + '</button>';
-      }).join('');
+      compares.forEach(function (target) {
+        var button = document.createElement('button');
+        button.className = 'compare-target';
+        button.type = 'button';
+        button.dataset.compareTarget = target.id;
+        button.setAttribute('aria-pressed', String(Boolean(selectedTarget && selectedTarget.id === target.id)));
+        button.textContent = target.emoji + ' ' + target.label;
+        compareTargets.appendChild(button);
+      });
+    }
+    updateCompareButtonStates();
+  }
+
+  function updateCompareButtonStates() {
+    if (compareShips) {
+      compareShips.querySelectorAll('[data-compare-ship]').forEach(function (button) {
+        var isSelected = Boolean(selectedShip && selectedShip.id === button.dataset.compareShip);
+        button.setAttribute('aria-pressed', String(isSelected));
+        button.classList.toggle('is-selected', isSelected);
+      });
+    }
+    if (compareTargets) {
+      compareTargets.querySelectorAll('[data-compare-target]').forEach(function (button) {
+        var isSelected = Boolean(selectedTarget && selectedTarget.id === button.dataset.compareTarget);
+        button.setAttribute('aria-pressed', String(isSelected));
+        button.classList.toggle('is-selected', isSelected);
+      });
     }
   }
 
@@ -242,8 +286,12 @@ window.PACIFIC = window.PACIFIC || {};
       return;
     }
     var scale = Math.max(selectedShip.lengthM, selectedTarget.lengthM, 1);
-    shipBar.style.width = (selectedShip.lengthM / scale * 100) + '%';
-    targetBar.style.width = (selectedTarget.lengthM / scale * 100) + '%';
+    var shipRatio = selectedShip.lengthM / scale;
+    var targetRatio = selectedTarget.lengthM / scale;
+    shipBar.style.width = (shipRatio * 100) + '%';
+    targetBar.style.width = (targetRatio * 100) + '%';
+    shipBar.classList.toggle('is-tiny', shipRatio < tinyBarRatio);
+    targetBar.classList.toggle('is-tiny', targetRatio < tinyBarRatio);
     shipBar.innerHTML = '<span aria-hidden="true">' + iconString(isAircraft(selectedShip) ? '✈️' : '🚢', selectedShip.lengthM) + '</span>';
     targetBar.innerHTML = '<span aria-hidden="true">' + iconString(selectedTarget.emoji, selectedTarget.lengthM) + '</span>';
     shipBarLabel.innerHTML = selectedShip.name + '<small>' + selectedShip.lengthM + 'm</small>';
@@ -275,7 +323,7 @@ window.PACIFIC = window.PACIFIC || {};
       selectedShip = ships.find(function (ship) {
         return ship.id === button.dataset.compareShip;
       }) || selectedShip;
-      renderCompareButtons();
+      updateCompareButtonStates();
       updateCompare();
     });
     compareTargets.addEventListener('click', function (event) {
@@ -286,7 +334,7 @@ window.PACIFIC = window.PACIFIC || {};
       selectedTarget = compares.find(function (target) {
         return target.id === button.dataset.compareTarget;
       }) || selectedTarget;
-      renderCompareButtons();
+      updateCompareButtonStates();
       updateCompare();
     });
   }

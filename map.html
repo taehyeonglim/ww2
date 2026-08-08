@@ -39,6 +39,14 @@
 
       <div id="map-stage" class="map-stage">
         <div id="map-canvas" class="map-canvas" aria-label="태평양 전선 지도"></div>
+        <aside class="map-legend" aria-labelledby="map-legend-title">
+          <p id="map-legend-title" class="map-legend-title">지도 범례</p>
+          <ul class="map-legend-list">
+            <li><span aria-hidden="true">🟦</span> 파랑 = 미국·연합군</li>
+            <li><span aria-hidden="true">🟥</span> 벽돌색 = 일본 제국군</li>
+            <li>점선 = 이동 · 실선 = 공격</li>
+          </ul>
+        </aside>
         <aside id="event-card" class="event-card card" aria-live="polite" aria-atomic="true"></aside>
       </div>
 

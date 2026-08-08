@@ -17,6 +17,7 @@ PACIFIC.EVENTS = [
     img: 'assets/img/events/pearl-harbor.jpg',
     imgAlt: '진주만에서 연기를 올리며 불타는 전함 애리조나',
     imgCredit: '미 해군 기록 사진 (퍼블릭 도메인)',
+    sources: [ { label: '미 해군 역사유산사령부 — 진주만 공습', url: 'https://www.history.navy.mil/browse-by-topic/wars-conflicts-and-operations/world-war-ii/1941/pearl-harbor-raid.html' }, { label: '미 국립공원관리청 — 오파나 레이더', url: 'https://www.nps.gov/perl/learn/historyculture/opana-mobile-radar-site.htm' } ],
     story: [
       '일요일 아침, 일본 제국의 비행기들이 갑자기 하와이 진주만을 공격했어요.',
       '미국 배들이 불타고, 약 2,400명이 목숨을 잃었어요.'
@@ -45,8 +46,8 @@ PACIFIC.EVENTS = [
       },
       {
         step: 2, title: '아침의 기습',
-        text: ['이른 아침, 레이더가 비행기들을 발견했지만 우리 편 비행기인 줄 알았어요.', '곧 비행기 350여 대가 두 번에 나눠 항구를 덮쳤고, 많은 군인이 목숨을 잃었어요.'],
-        ttsText: '이른 아침, 레이더가 비행기들을 발견했지만 우리 편 비행기인 줄 알았어요. 곧 비행기 350여 대가 두 번에 나눠 항구를 덮쳤고, 많은 군인이 목숨을 잃었어요.',
+        text: ['이른 아침, 레이더가 비행기들을 발견했지만 도착할 예정이던 미군 비행기인 줄 알았어요.', '곧 비행기 350여 대가 두 번에 나눠 항구를 덮쳤고, 많은 군인이 목숨을 잃었어요.'],
+        ttsText: '이른 아침, 레이더가 비행기들을 발견했지만 도착할 예정이던 미군 비행기인 줄 알았어요. 곧 비행기 350여 대가 두 번에 나눠 항구를 덮쳤고, 많은 군인이 목숨을 잃었어요.',
         arrows: [ { from: [26, -158], to: [21.4, -157.95], curve: 0.1, color: 'imperial', kind: 'attack' } ]
       },
       {
@@ -65,6 +66,7 @@ PACIFIC.EVENTS = [
     img: 'assets/img/events/doolittle.jpg',
     imgAlt: '항공모함 호넷의 갑판에서 이륙하는 B-25 폭격기',
     imgCredit: '미 해군 기록 사진 (퍼블릭 도메인)',
+    sources: [ { label: '미 해군 역사유산사령부 — 둘리틀 공습', url: 'https://www.history.navy.mil/about-us/leadership/director/directors-corner/h-grams/h-gram-004/h-004-4.html' } ],
     story: [
       '진주만 공격을 받은 미국이 처음으로 일본 본토를 공격한 날이에요.',
       '항공모함 호넷에서 커다란 육군 폭격기 16대가 날아올라 도쿄를 비롯한 여러 도시를 공격했어요.'
@@ -73,7 +75,7 @@ PACIFIC.EVENTS = [
       'B-25는 원래 땅에서만 뜨는 육군 비행기인데, 이때 항공모함에서 처음으로 실전 출격을 했어요.',
       '너무 커서 항공모함에 다시 내릴 수는 없었어요. 그래서 중국까지 날아가는 편도 비행이었어요.',
       '둘리틀 중령이 맨 앞에서 이끌었어요.',
-      '공습 뒤에는 미군을 도운 중국 사람들이 일본 제국군에게 큰 피해를 입기도 했어요. 전쟁은 여러 곳에 아픔을 남겨요.'
+      '공습 뒤, 일본 제국군은 미군을 도운 중국 지역을 보복 공격했고 많은 주민이 목숨을 잃었어요. 전쟁은 여러 곳에 아픔을 남겨요.'
     ],
     ttsText: '1942년 4월 18일, 항공모함 호넷에서 커다란 육군 폭격기 열여섯 대가 날아올라 도쿄를 비롯한 일본의 여러 도시를 공격했어요. 폭격기가 너무 커서 배에 다시 내릴 수 없었기 때문에, 중국까지 날아가는 편도 비행이었어요.',
     arrows: [
@@ -89,6 +91,7 @@ PACIFIC.EVENTS = [
     img: 'assets/img/events/coral-sea.jpg',
     imgAlt: '산호해에서 연기에 휩싸인 항공모함 렉싱턴',
     imgCredit: '미 해군 기록 사진 (퍼블릭 도메인)',
+    sources: [ { label: '미 해군 역사유산사령부 — 산호해 해전', url: 'https://www.history.navy.mil/browse-by-topic/wars-conflicts-and-operations/world-war-ii/1942/coral-sea.html' } ],
     story: [
       '호주 근처 산호해에서 양쪽 항공모함들이 처음으로 맞붙었어요.',
       '배들은 서로 보지도 못한 채, 비행기로만 싸웠어요.'
@@ -113,6 +116,7 @@ PACIFIC.EVENTS = [
     img: 'assets/img/events/midway.jpg',
     imgAlt: '미드웨이 해전에서 공격받는 항공모함 요크타운',
     imgCredit: '미 해군 기록 사진 (퍼블릭 도메인)',
+    sources: [ { label: '미 해군 역사유산사령부 — 미드웨이 해전', url: 'https://www.history.navy.mil/browse-by-topic/wars-conflicts-and-operations/world-war-ii/1942/midway.html' } ],
     story: [
       '작은 섬 미드웨이 근처에서, 태평양 전쟁에서 가장 중요한 해전이 벌어졌어요.',
       '미국이 이기면서 전쟁의 흐름이 바뀌기 시작했어요.'
@@ -171,6 +175,7 @@ PACIFIC.EVENTS = [
     img: 'assets/img/events/guadalcanal.jpg',
     imgAlt: '과달카날 섬에서 잠시 쉬고 있는 미국 해병대원들',
     imgCredit: '미 해병대 기록 사진 (퍼블릭 도메인)',
+    sources: [ { label: '미 육군 공식사 — 과달카날: 첫 공세', url: 'https://history.army.mil/html/books/005/5-3/index.html' } ],
     story: [
       '미국 해병대가 일본 제국군이 차지한 섬에 상륙했어요.',
       '태평양에서 연합군이 처음으로 크게 반격에 나선 싸움이에요.'
@@ -193,6 +198,7 @@ PACIFIC.EVENTS = [
     img: 'assets/img/events/island-hopping.jpg',
     imgAlt: '타라와 섬 해변에 상륙하는 미군',
     imgCredit: '미군 기록 사진 (퍼블릭 도메인)',
+    sources: [ { label: '미 해군 역사유산사령부 — 타라와 전투', url: 'https://www.history.navy.mil/browse-by-topic/wars-conflicts-and-operations/world-war-ii/1943/tarawa.html' } ],
     story: [
       '태평양에는 섬이 너무 많아서 전부 싸울 수는 없었어요.',
       '그래서 미국은 중요한 섬을 골라 징검다리처럼 차례차례 나아갔어요.'
@@ -223,6 +229,7 @@ PACIFIC.EVENTS = [
     img: 'assets/img/events/philippine-sea.jpg',
     imgAlt: '필리핀해 해전에서 공격을 피하는 일본 제국 항공모함',
     imgCredit: '미 해군 기록 사진 (퍼블릭 도메인)',
+    sources: [ { label: '미 해군 역사유산사령부 — 필리핀해 해전', url: 'https://www.history.navy.mil/content/history/nhhc/browse-by-topic/wars-conflicts-and-operations/world-war-ii/1944/battle-philippine-sea.html' } ],
     story: [
       '사이판 근처 바다에서 역사상 가장 큰 항공모함 대결이 벌어졌어요.',
       '미국의 새 비행기와 레이더가 큰 힘을 발휘했어요.'
@@ -247,6 +254,7 @@ PACIFIC.EVENTS = [
     img: 'assets/img/events/leyte-gulf.jpg',
     imgAlt: '레이테만 해전 중 연기가 오르는 미국 함선',
     imgCredit: '미 해군 기록 사진 (퍼블릭 도메인)',
+    sources: [ { label: '미 해군 역사유산사령부 — 레이테만 해전', url: 'https://www.history.navy.mil/browse-by-topic/wars-conflicts-and-operations/world-war-ii/1944/battle-of-leyte-gulf.html' } ],
     story: [
       '미국이 필리핀을 되찾으러 오자, 일본 제국 해군이 남은 힘을 모두 모아 맞섰어요.',
       '나흘 동안 바다 여러 곳에서 동시에 큰 전투가 벌어졌어요.'
@@ -271,6 +279,7 @@ PACIFIC.EVENTS = [
     img: 'assets/img/events/iwo-jima.jpg',
     imgAlt: '이오지마 수리바치산 정상에 처음 세워진 성조기',
     imgCredit: '미 해병대 루 로워리 촬영 (퍼블릭 도메인)',
+    sources: [ { label: '미 해군 역사유산사령부 — 이오지마 전투', url: 'https://www.history.navy.mil/browse-by-topic/wars-conflicts-and-operations/world-war-ii/1945/iwo-jima.html' } ],
     story: [
       '일본에 가까운 작은 화산섬 이오지마에서 아주 힘든 싸움이 벌어졌어요.',
       '양쪽 모두 많은 군인이 목숨을 잃은, 슬프고 치열한 전투였어요.'
@@ -291,6 +300,7 @@ PACIFIC.EVENTS = [
     img: 'assets/img/events/okinawa.jpg',
     imgAlt: '오키나와 바다에 모인 미군 상륙함들',
     imgCredit: '미 해군 기록 사진 (퍼블릭 도메인)',
+    sources: [ { label: '미 해군 역사유산사령부 — 오키나와 전투', url: 'https://www.history.navy.mil/browse-by-topic/wars-conflicts-and-operations/world-war-ii/1945/okinawa.html' } ],
     story: [
       '일본 본토 바로 앞의 큰 섬, 오키나와에서 마지막 큰 전투가 벌어졌어요.',
       '군인뿐 아니라 섬에 살던 많은 주민들도 다치고 목숨을 잃었어요.'
@@ -311,6 +321,7 @@ PACIFIC.EVENTS = [
     img: 'assets/img/events/war-end.jpg',
     imgAlt: '전함 미주리 갑판 위에서 열린 항복 문서 조인식',
     imgCredit: '미군 기록 사진 (퍼블릭 도메인)',
+    sources: [ { label: '미 국립문서기록관리청 — 2차대전 종전', url: 'https://prologue.blogs.archives.gov/2015/08/27/seventy-years-ago-the-end-of-world-war-ii/' }, { label: '미 국무부 — 소련 대일 선전포고', url: 'https://history.state.gov/historicaldocuments/frus1945v06/d402' } ],
     story: [
       '1945년 8월 15일, 일본 제국이 항복을 받아들이며 전쟁이 멈췄어요.',
       '그날, 일본 제국의 지배를 받던 우리나라는 해방을 맞았어요. 바로 광복절이에요!'

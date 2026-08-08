@@ -71,7 +71,7 @@ def imageinfo(title):
             'thumb': ii.get('thumburl') or ii.get('url'),
             'page': ii.get('descriptionurl',''),
             'license': strip_html(lic),
-            'artist': strip_html(em.get('Artist',{}).get('value',''))[:120],
+            'artist': strip_html(em.get('Artist',{}).get('value','')),
             'width': ii.get('width',0),
         }
     return None

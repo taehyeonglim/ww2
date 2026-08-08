@@ -7,6 +7,19 @@ window.PACIFIC = window.PACIFIC || {};
   const SVG_NS = 'http://www.w3.org/2000/svg';
   const MAP_ANIMATION_MS = 600;
   const ARROW_ANIMATION_MS = 1000;
+  const DEFAULT_LOCATION_LABELS = Object.freeze({
+    'pearl-harbor': '하와이 진주만',
+    doolittle: '일본 동쪽 바다',
+    'coral-sea': '산호해',
+    midway: '미드웨이 섬',
+    guadalcanal: '과달카날 섬',
+    'island-hopping': '마셜 제도',
+    'philippine-sea': '필리핀해',
+    'leyte-gulf': '필리핀 레이테만',
+    'iwo-jima': '이오지마 섬',
+    okinawa: '오키나와 섬',
+    'war-end': '도쿄만'
+  });
 
   function createElement(tagName, className, text) {
     const node = document.createElement(tagName);
@@ -65,6 +78,7 @@ window.PACIFIC = window.PACIFIC || {};
       pinch: null,
       pointers: new Map(),
       svg: null,
+      svgDescription: null,
       svgLayers: null,
       view: Object.assign({}, fullView),
       viewAnimation: null
@@ -81,6 +95,48 @@ window.PACIFIC = window.PACIFIC || {};
 
     function getEvent() {
       return events[state.currentIndex];
+    }
+
+    function getLocationLabel(event) {
+      if (typeof event.locationLabel === 'string' && event.locationLabel.trim()) return event.locationLabel.trim();
+      if (typeof event.mapLabel === 'string' && event.mapLabel.trim()) return event.mapLabel.trim();
+      return DEFAULT_LOCATION_LABELS[event.id] || event.title;
+    }
+
+    function getActiveArrows(event) {
+      if (state.mode !== 'story' || state.ending) return [];
+      if (state.detailIndex === null) return Array.isArray(event.arrows) ? event.arrows : [];
+      const detail = event.detail && event.detail[state.detailIndex];
+      return detail && Array.isArray(detail.arrows) ? detail.arrows : [];
+    }
+
+    function directionForArrow(arrow) {
+      const latitudeDifference = Number(arrow.to[0]) - Number(arrow.from[0]);
+      let longitudeDifference = Number(arrow.to[1]) - Number(arrow.from[1]);
+      if (longitudeDifference > 180) longitudeDifference -= 360;
+      if (longitudeDifference < -180) longitudeDifference += 360;
+      const vertical = Math.abs(latitudeDifference) < 0.5 ? '' : (latitudeDifference > 0 ? '북' : '남');
+      const horizontal = Math.abs(longitudeDifference) < 0.5 ? '' : (longitudeDifference > 0 ? '동' : '서');
+      return vertical || horizontal ? vertical + horizontal + '쪽' : '가까운 곳';
+    }
+
+    function describeArrows(arrows) {
+      if (!arrows.length) return '이번 장면에는 이동이나 공격 화살표가 없어요.';
+      return '지도 화살표: ' + arrows.map(function (arrow) {
+        const side = arrow.color === 'imperial' ? '일본 제국군' : '미국·연합군';
+        const action = arrow.kind === 'move' ? '점선 이동' : '실선 공격';
+        return side + '의 ' + action + ' 화살표가 ' + directionForArrow(arrow) + '으로 향해요';
+      }).join(', ') + '.';
+    }
+
+    function currentMapDescription(event) {
+      if (state.ending) return '태평양 전선 이야기의 마지막 지도예요.';
+      const location = getLocationLabel(event);
+      if (state.mode === 'explore') {
+        return '탐험 모드예요. 현재 고른 사건은 ' + event.title + '이고, 위치는 ' + location + '예요. 지도 표식을 눌러 다른 사건을 살펴볼 수 있어요.';
+      }
+      const detail = state.detailIndex === null ? '' : ' 자세히 보기 ' + event.detail[state.detailIndex].title + ' 단계예요.';
+      return '현재 사건은 ' + event.title + '이고, 위치는 ' + location + '예요.' + detail + ' ' + describeArrows(getActiveArrows(event));
     }
 
     function clamp(value, minimum, maximum) {
@@ -225,6 +281,7 @@ window.PACIFIC = window.PACIFIC || {};
       svg.appendChild(markerLayer);
       refs.canvas.appendChild(svg);
       state.svg = svg;
+      state.svgDescription = description;
       state.svgLayers = { arrows: arrowLayer, markers: markerLayer };
     }
 
@@ -248,9 +305,21 @@ window.PACIFIC = window.PACIFIC || {};
       state.svgLayers.arrows.appendChild(path);
 
       if (isReducedMotion()) {
-        path.style.strokeDasharray = arrow.kind === 'move' ? '10 8' : 'none';
         path.style.strokeDashoffset = '0';
         path.classList.add('is-complete');
+        return;
+      }
+
+      if (arrow.kind === 'move') {
+        path.classList.add('is-appearing');
+        window.requestAnimationFrame(function () {
+          if (path.isConnected) path.classList.remove('is-appearing');
+        });
+        const moveArrowVersion = state.arrowVersion;
+        const moveTimer = window.setTimeout(function () {
+          if (moveArrowVersion === state.arrowVersion && path.isConnected) path.classList.add('is-complete');
+        }, ARROW_ANIMATION_MS);
+        state.arrowTimers.push(moveTimer);
         return;
       }
 
@@ -271,7 +340,6 @@ window.PACIFIC = window.PACIFIC || {};
       const timer = window.setTimeout(function () {
         if (arrowVersion === state.arrowVersion && path.isConnected) {
           path.classList.add('is-complete');
-          if (arrow.kind === 'move') path.style.strokeDasharray = '10 8';
         }
       }, ARROW_ANIMATION_MS);
       state.arrowTimers.push(timer);
@@ -342,9 +410,10 @@ window.PACIFIC = window.PACIFIC || {};
       clear(state.svgLayers.markers);
       state.markerRecords = [];
       const event = getEvent();
+      const activeArrows = getActiveArrows(event);
+      if (state.svgDescription) state.svgDescription.textContent = currentMapDescription(event);
 
       if (state.mode === 'story' && !state.ending) {
-        const activeArrows = state.detailIndex === null ? event.arrows : event.detail[state.detailIndex].arrows;
         (activeArrows || []).forEach(addArrow);
       }
 
@@ -366,6 +435,8 @@ window.PACIFIC = window.PACIFIC || {};
           index: state.currentIndex,
           lat: event.lat,
           lon: event.lon,
+          label: getLocationLabel(event),
+          showLabel: true,
           title: event.title
         });
       }
@@ -411,6 +482,41 @@ window.PACIFIC = window.PACIFIC || {};
       if (typeof PACIFIC.tts?.stop === 'function') PACIFIC.tts.stop();
     }
 
+    function addSources(parent, sources) {
+      const validSources = Array.isArray(sources) ? sources.map(function (source) {
+        if (!source || typeof source.label !== 'string' || typeof source.url !== 'string') return null;
+        const label = source.label.trim();
+        if (!label) return null;
+        try {
+          const url = new URL(source.url, window.location.href);
+          if (url.protocol !== 'https:' && url.protocol !== 'http:') return null;
+          return { label: label, url: url.href };
+        } catch (error) {
+          return null;
+        }
+      }).filter(Boolean) : [];
+      if (!validSources.length) return;
+
+      const section = createElement('section', 'event-sources');
+      const title = createElement('h3', 'event-sources-title', '보호자용 자료 보기');
+      const titleId = 'event-sources-title-' + getEvent().id;
+      title.id = titleId;
+      section.setAttribute('aria-labelledby', titleId);
+      section.appendChild(title);
+      const list = createElement('ul', 'event-sources-list');
+      validSources.forEach(function (source) {
+        const item = createElement('li');
+        const link = createElement('a', '', source.label);
+        link.href = source.url;
+        link.target = '_blank';
+        link.rel = 'noopener';
+        item.appendChild(link);
+        list.appendChild(item);
+      });
+      section.appendChild(list);
+      parent.appendChild(section);
+    }
+
     function renderEventCard() {
       const event = getEvent();
       refs.card.className = 'event-card card';
@@ -430,6 +536,8 @@ window.PACIFIC = window.PACIFIC || {};
       if (event.dateSub) refs.card.appendChild(createElement('p', 'event-date-sub', event.dateSub));
       refs.card.appendChild(createElement('h2', 'event-title', event.title));
       refs.card.appendChild(createElement('p', 'event-subtitle', event.subtitle));
+      refs.card.appendChild(createElement('p', 'event-location', '📍 지도 위치: ' + getLocationLabel(event)));
+      refs.card.appendChild(createElement('p', 'event-map-description', describeArrows(getActiveArrows(event))));
       addParagraphs(refs.card, 'event-story', event.story, 2);
 
       const more = createElement('details', 'event-more');
@@ -455,6 +563,7 @@ window.PACIFIC = window.PACIFIC || {};
         addParagraphs(parentCard, 'parent-card-body', event.parentCard.text, event.parentCard.text.length);
         refs.card.appendChild(parentCard);
       }
+      addSources(refs.card, event.sources);
       bindTts();
     }
 
@@ -838,7 +947,7 @@ window.PACIFIC = window.PACIFIC || {};
     state.svg.addEventListener('wheel', onWheel, { passive: false });
     document.addEventListener('keydown', onKeydown);
     document.addEventListener('pacific:tts-ready', function () {
-      renderCard();
+      bindTts();
     });
     window.addEventListener('resize', updateMarkerScale);
   }

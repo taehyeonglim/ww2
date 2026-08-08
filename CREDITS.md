@@ -10,7 +10,7 @@
 | `assets/img/events/doolittle.jpg` | USS Hornet (CV-8) launching a B-25B Mitchell bomber during the Doolittle Raid on April 18, 1942.jpg | Public domain | U.S. Army Air Force | [커먼즈](https://commons.wikimedia.org/wiki/File:USS_Hornet_(CV-8)_launching_a_B-25B_Mitchell_bomber_during_the_Doolittle_Raid_on_April_18,_1942.jpg) |
 | `assets/img/events/guadalcanal.jpg` | Marines rest in the field on Guadalcanal.jpg | Public domain | 촬영자 미상 | [커먼즈](https://commons.wikimedia.org/wiki/File:Marines_rest_in_the_field_on_Guadalcanal.jpg) |
 | `assets/img/events/island-hopping.jpg` | Tarawa beach HD-SN-99-03001.JPEG | Public domain | U.S. Navy | [커먼즈](https://commons.wikimedia.org/wiki/File:Tarawa_beach_HD-SN-99-03001.JPEG) |
-| `assets/img/events/iwo-jima.jpg` | First Iwo Jima Flag Raising.jpg | Public domain | Staff Sergeant Louis R. Lowery, USMC, staff photographer for "Leatherneck" magaz | [커먼즈](https://commons.wikimedia.org/wiki/File:First_Iwo_Jima_Flag_Raising.jpg) |
+| `assets/img/events/iwo-jima.jpg` | First Iwo Jima Flag Raising.jpg | Public domain | Louis R. Lowery (USMC, 잡지 Leatherneck 사진기자) | [커먼즈](https://commons.wikimedia.org/wiki/File:First_Iwo_Jima_Flag_Raising.jpg) |
 | `assets/img/events/leyte-gulf.jpg` | USS Princeton (CVL-23) burning on 24 October 1944 (80-G-287970).jpg | Public domain | 촬영자 미상 | [커먼즈](https://commons.wikimedia.org/wiki/File:USS_Princeton_(CVL-23)_burning_on_24_October_1944_(80-G-287970).jpg) |
 | `assets/img/events/midway.jpg` | USS Yorktown (CV-5) is hit by a torpedo on 4 June 1942.jpg | Public domain | USN, photographed from USS Pensacola (CA-24) | [커먼즈](https://commons.wikimedia.org/wiki/File:USS_Yorktown_(CV-5)_is_hit_by_a_torpedo_on_4_June_1942.jpg) |
 | `assets/img/events/okinawa.jpg` | USS LST-950 Okinawa April 1945.jpg | Public domain | US Navy US National Archives photo # 80-G-318644 | [커먼즈](https://commons.wikimedia.org/wiki/File:USS_LST-950_Okinawa_April_1945.jpg) |
@@ -49,8 +49,13 @@
 - [Jua](https://fonts.google.com/specimen/Jua), [Gowun Dodum](https://fonts.google.com/specimen/Gowun+Dodum) — SIL Open Font License 1.1 (Google Fonts CDN 로드).
 
 ## 역사 내용 참고 자료
-- [Naval History and Heritage Command](https://www.history.navy.mil/) (미 해군 역사유산사령부) — 함선 함력·전투 기록
+- [Naval History and Heritage Command](https://www.history.navy.mil/) (미 해군 역사유산사령부, NHHC) — 미 함선 함력(DANFS)·전투 기록·항공기 자료
 - [National Park Service](https://www.nps.gov/) — 진주만·태평양 전쟁 국립기념물
+- [National Archives](https://www.archives.gov/) / [U.S. Department of State](https://history.state.gov/) — 종전·항복 문서
 - [National WWII Museum](https://www.nationalww2museum.org/)
-- 각 함선·전투의 위키백과 문서 (제원 교차 확인용)
-- 개별 함선의 1차 출처 링크는 `js/data/ships.js`의 각 `sourceUrl` 필드에 있습니다.
+
+### 출처 표기 방식 (정직한 안내)
+- **11개 사건**: 각 사건의 `sources` 필드(`js/data/events.js`)에 NHHC·NPS·미 육군 공식사·국립문서기록관리청 등 **기관 1차 자료** 링크를 넣었습니다.
+- **미국 함선·항공기 14종**: `js/data/ships.js`의 `sourceUrl`은 NHHC 공식 페이지(DANFS·해군 항공 박물관)입니다.
+- **일본 제국 상대편 함선 4종(아카기·히류·제로센·야마토)**: NHHC에 해당 자료가 없어 위키백과 및 야마토 박물관 링크를 사용했습니다. 이 4종은 1차 기관 자료가 아니므로 참고용으로 표시합니다.
+- 함선 제원은 시기에 따라 달라 대표값을 사용했으며, 각 항목의 `specAsOf`에 기준 시점을 밝혔습니다.
