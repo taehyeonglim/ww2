@@ -17,7 +17,7 @@ PACIFIC.EVENTS = [
     img: 'assets/img/events/pearl-harbor.jpg',
     imgAlt: '진주만에서 연기를 올리며 불타는 전함 애리조나',
     imgCredit: '미 해군 기록 사진 (퍼블릭 도메인)',
-    sources: [ { label: '미 해군 역사유산사령부 — 진주만 공습', url: 'https://www.history.navy.mil/browse-by-topic/wars-conflicts-and-operations/world-war-ii/1941/pearl-harbor-raid.html' }, { label: '미 국립공원관리청 — 오파나 레이더', url: 'https://www.nps.gov/perl/learn/historyculture/opana-mobile-radar-site.htm' } ],
+    sources: [ { label: '미 해군 역사유산사령부 — 진주만 공습', url: 'https://www.history.navy.mil/browse-by-topic/wars-conflicts-and-operations/world-war-ii/1941/pearl-harbor-raid.html', supports: [ 'dateLabel', 'story', 'detail' ] }, { label: '미 국립공원관리청 — 오파나 레이더', url: 'https://www.nps.gov/perl/learn/historyculture/opana-mobile-radar-site.htm', supports: [ 'detail[1] 레이더 오인' ] } ],
     story: [
       '일요일 아침, 일본 제국의 비행기들이 갑자기 하와이 진주만을 공격했어요.',
       '미국 배들이 불타고, 약 2,400명이 목숨을 잃었어요.'
@@ -66,7 +66,7 @@ PACIFIC.EVENTS = [
     img: 'assets/img/events/doolittle.jpg',
     imgAlt: '항공모함 호넷의 갑판에서 이륙하는 B-25 폭격기',
     imgCredit: '미 해군 기록 사진 (퍼블릭 도메인)',
-    sources: [ { label: '미 해군 역사유산사령부 — 둘리틀 공습', url: 'https://www.history.navy.mil/about-us/leadership/director/directors-corner/h-grams/h-gram-004/h-004-4.html' } ],
+    sources: [ { label: '미 해군 역사유산사령부 — 둘리틀 공습(H-004-4)', url: 'https://www.history.navy.mil/about-us/leadership/director/directors-corner/h-grams/h-gram-004/h-004-4.html', supports: [ 'story', 'more 실전 출격', 'more 중국 보복' ] } ],
     story: [
       '진주만 공격을 받은 미국이 처음으로 일본 본토를 공격한 날이에요.',
       '항공모함 호넷에서 커다란 육군 폭격기 16대가 날아올라 도쿄를 비롯한 여러 도시를 공격했어요.'
@@ -91,7 +91,7 @@ PACIFIC.EVENTS = [
     img: 'assets/img/events/coral-sea.jpg',
     imgAlt: '산호해에서 연기에 휩싸인 항공모함 렉싱턴',
     imgCredit: '미 해군 기록 사진 (퍼블릭 도메인)',
-    sources: [ { label: '미 해군 역사유산사령부 — 산호해 해전', url: 'https://www.history.navy.mil/browse-by-topic/wars-conflicts-and-operations/world-war-ii/1942/coral-sea.html' } ],
+    sources: [ { label: '미 해군 역사유산사령부 — 산호해 해전', url: 'https://www.history.navy.mil/browse-by-topic/wars-conflicts-and-operations/world-war-ii/1942/coral-sea.html', supports: [ 'dateLabel', 'story', 'more' ] } ],
     story: [
       '호주 근처 산호해에서 양쪽 항공모함들이 처음으로 맞붙었어요.',
       '배들은 서로 보지도 못한 채, 비행기로만 싸웠어요.'
@@ -111,12 +111,12 @@ PACIFIC.EVENTS = [
   {
     id: 'midway', chapter: 'ch1', order: 4,
     dateLabel: '1942년 6월 4일 ~ 7일',
-    title: '미드웨이 해전', subtitle: '전쟁의 흐름을 바꾼 사흘',
+    title: '미드웨이 해전', subtitle: '전쟁의 흐름을 바꾼 해전',
     emoji: '⭐', lat: 28.21, lon: -177.37, zoom: 3,
     img: 'assets/img/events/midway.jpg',
     imgAlt: '미드웨이 해전에서 공격받는 항공모함 요크타운',
     imgCredit: '미 해군 기록 사진 (퍼블릭 도메인)',
-    sources: [ { label: '미 해군 역사유산사령부 — 미드웨이 해전', url: 'https://www.history.navy.mil/browse-by-topic/wars-conflicts-and-operations/world-war-ii/1942/midway.html' } ],
+    sources: [ { label: '미 해군 역사유산사령부 — 미드웨이 해전', url: 'https://www.history.navy.mil/browse-by-topic/wars-conflicts-and-operations/world-war-ii/1942/midway.html', supports: [ 'dateLabel', 'detail 5단계', 'more' ] } ],
     story: [
       '작은 섬 미드웨이 근처에서, 태평양 전쟁에서 가장 중요한 해전이 벌어졌어요.',
       '미국이 이기면서 전쟁의 흐름이 바뀌기 시작했어요.'
@@ -140,8 +140,8 @@ PACIFIC.EVENTS = [
       },
       {
         step: 2, title: '미리 기다리다',
-        text: ['니미츠 제독(해군의 대장)은 항공모함 엔터프라이즈, 호넷, 요크타운을 미드웨이 북동쪽에 숨겨 두었어요.', '산호해에서 다친 요크타운은 사흘 만에 바다에 나갈 수 있게 급히 고쳤어요.'],
-        ttsText: '니미츠 제독은 항공모함 엔터프라이즈, 호넷, 요크타운을 미드웨이 북동쪽에 숨겨 두었어요. 산호해에서 다친 요크타운은 사흘 만에 바다에 나갈 수 있게 급히 고쳤어요.',
+        text: ['니미츠 제독(해군의 대장)은 항공모함 세 척을 미드웨이 북동쪽에 몰래 숨겨 두었어요.', '엔터프라이즈, 호넷, 그리고 사흘 만에 급히 고친 요크타운이었어요.'],
+        ttsText: '니미츠 제독은 항공모함 세 척을 미드웨이 북동쪽에 몰래 숨겨 두었어요. 엔터프라이즈, 호넷, 그리고 사흘 만에 급히 고친 요크타운이었어요.',
         arrows: [ { from: [21.35, -157.95], to: [31.5, -172], curve: -0.2, color: 'navy', kind: 'move' } ]
       },
       {
@@ -155,8 +155,8 @@ PACIFIC.EVENTS = [
       },
       {
         step: 4, title: '여러 공격이 이어지다',
-        text: ['낮게 나는 뇌격기(어뢰를 던지는 비행기)들이 먼저 공격했지만 큰 피해를 입었어요.', '여러 공격이 이어진 끝에, 높은 하늘의 급강하폭격기(내리꽂으며 폭탄을 떨어뜨리는 비행기)들이 일본 제국 항공모함 3척을 명중시켰어요.'],
-        ttsText: '낮게 나는 뇌격기들이 먼저 공격했지만 큰 피해를 입었어요. 여러 공격이 이어진 끝에, 높은 하늘의 급강하폭격기들이 일본 제국 항공모함 세 척을 명중시켰어요.',
+        text: ['먼저 어뢰를 싣고 바다에 낮게 난 비행기(뇌격기)들이 공격했지만 큰 피해를 입었어요.', '그 뒤 높은 곳에서 내리꽂으며 폭탄을 떨어뜨린 비행기(급강하폭격기)들이 일본 제국 항공모함 3척을 맞혔어요.'],
+        ttsText: '먼저 어뢰를 싣고 바다에 낮게 난 비행기들이 공격했지만 큰 피해를 입었어요. 그 뒤 높은 곳에서 내리꽂으며 폭탄을 떨어뜨린 비행기들이 일본 제국 항공모함 세 척을 맞혔어요.',
         arrows: [ { from: [31.5, -172], to: [30, -178.5], curve: 0.15, color: 'navy', kind: 'attack' } ]
       },
       {
@@ -175,7 +175,7 @@ PACIFIC.EVENTS = [
     img: 'assets/img/events/guadalcanal.jpg',
     imgAlt: '과달카날 섬에서 잠시 쉬고 있는 미국 해병대원들',
     imgCredit: '미 해병대 기록 사진 (퍼블릭 도메인)',
-    sources: [ { label: '미 육군 공식사 — 과달카날: 첫 공세', url: 'https://history.army.mil/html/books/005/5-3/index.html' } ],
+    sources: [ { label: '미 육군 공식사 — 과달카날: 첫 공세', url: 'https://history.army.mil/html/books/005/5-3/index.html', supports: [ 'dateLabel', 'story 첫 반격', 'more 영국령' ] } ],
     story: [
       '미국 해병대가 일본 제국군이 차지한 섬에 상륙했어요.',
       '태평양에서 연합군이 처음으로 크게 반격에 나선 싸움이에요.'
@@ -194,11 +194,11 @@ PACIFIC.EVENTS = [
     id: 'island-hopping', chapter: 'ch2', order: 6,
     dateLabel: '1943년 ~ 1944년',
     title: '징검다리 작전', subtitle: '중요한 섬을 골라 차례차례',
-    emoji: '🐾', lat: 8.72, lon: 167.73, zoom: 2,
+    emoji: '🐾', lat: 7.0, lon: 158.0, zoom: 2,
     img: 'assets/img/events/island-hopping.jpg',
     imgAlt: '타라와 섬 해변에 상륙하는 미군',
     imgCredit: '미군 기록 사진 (퍼블릭 도메인)',
-    sources: [ { label: '미 해군 역사유산사령부 — 타라와 전투', url: 'https://www.history.navy.mil/browse-by-topic/wars-conflicts-and-operations/world-war-ii/1943/tarawa.html' } ],
+    sources: [ { label: '미 해군 역사유산사령부 — 타라와 전투(길버트 제도)', url: 'https://www.history.navy.mil/browse-by-topic/wars-conflicts-and-operations/world-war-ii/1943/tarawa.html', supports: [ 'more 타라와', 'more 피해' ] }, { label: '미 육군 공식사 — 마셜 제도(콰절린)', url: 'https://history.army.mil/html/books/072/72-40/index.html', supports: [ 'more 콰절린' ] }, { label: '미 해군 역사유산사령부 — 사이판 전투(마리아나)', url: 'https://www.history.navy.mil/browse-by-topic/wars-conflicts-and-operations/world-war-ii/1944/battle-saipan.html', supports: [ 'more 사이판', 'more 비행장' ] } ],
     story: [
       '태평양에는 섬이 너무 많아서 전부 싸울 수는 없었어요.',
       '그래서 미국은 중요한 섬을 골라 징검다리처럼 차례차례 나아갔어요.'
@@ -229,7 +229,7 @@ PACIFIC.EVENTS = [
     img: 'assets/img/events/philippine-sea.jpg',
     imgAlt: '필리핀해 해전에서 공격을 피하는 일본 제국 항공모함',
     imgCredit: '미 해군 기록 사진 (퍼블릭 도메인)',
-    sources: [ { label: '미 해군 역사유산사령부 — 필리핀해 해전', url: 'https://www.history.navy.mil/content/history/nhhc/browse-by-topic/wars-conflicts-and-operations/world-war-ii/1944/battle-philippine-sea.html' } ],
+    sources: [ { label: '미 해군 역사유산사령부 — 필리핀해 해전', url: 'https://www.history.navy.mil/content/history/nhhc/browse-by-topic/wars-conflicts-and-operations/world-war-ii/1944/battle-philippine-sea.html', supports: [ 'dateLabel', 'more 300대' ] } ],
     story: [
       '사이판 근처 바다에서 역사상 가장 큰 항공모함 대결이 벌어졌어요.',
       '미국의 새 비행기와 레이더가 큰 힘을 발휘했어요.'
@@ -254,7 +254,7 @@ PACIFIC.EVENTS = [
     img: 'assets/img/events/leyte-gulf.jpg',
     imgAlt: '레이테만 해전 중 연기가 오르는 미국 함선',
     imgCredit: '미 해군 기록 사진 (퍼블릭 도메인)',
-    sources: [ { label: '미 해군 역사유산사령부 — 레이테만 해전', url: 'https://www.history.navy.mil/browse-by-topic/wars-conflicts-and-operations/world-war-ii/1944/battle-of-leyte-gulf.html' } ],
+    sources: [ { label: '미 해군 역사유산사령부 — 레이테만 해전', url: 'https://www.history.navy.mil/browse-by-topic/wars-conflicts-and-operations/world-war-ii/1944/battle-of-leyte-gulf.html', supports: [ 'dateLabel', 'more 최대 규모' ] } ],
     story: [
       '미국이 필리핀을 되찾으러 오자, 일본 제국 해군이 남은 힘을 모두 모아 맞섰어요.',
       '나흘 동안 바다 여러 곳에서 동시에 큰 전투가 벌어졌어요.'
@@ -279,7 +279,7 @@ PACIFIC.EVENTS = [
     img: 'assets/img/events/iwo-jima.jpg',
     imgAlt: '이오지마 수리바치산 정상에 처음 세워진 성조기',
     imgCredit: '미 해병대 루 로워리 촬영 (퍼블릭 도메인)',
-    sources: [ { label: '미 해군 역사유산사령부 — 이오지마 전투', url: 'https://www.history.navy.mil/browse-by-topic/wars-conflicts-and-operations/world-war-ii/1945/iwo-jima.html' } ],
+    sources: [ { label: '미 해군 역사유산사령부 — 이오지마 전투', url: 'https://www.history.navy.mil/browse-by-topic/wars-conflicts-and-operations/world-war-ii/1945/iwo-jima.html', supports: [ 'dateLabel', 'more 첫 게양' ] } ],
     story: [
       '일본에 가까운 작은 화산섬 이오지마에서 아주 힘든 싸움이 벌어졌어요.',
       '양쪽 모두 많은 군인이 목숨을 잃은, 슬프고 치열한 전투였어요.'
@@ -300,7 +300,7 @@ PACIFIC.EVENTS = [
     img: 'assets/img/events/okinawa.jpg',
     imgAlt: '오키나와 바다에 모인 미군 상륙함들',
     imgCredit: '미 해군 기록 사진 (퍼블릭 도메인)',
-    sources: [ { label: '미 해군 역사유산사령부 — 오키나와 전투', url: 'https://www.history.navy.mil/browse-by-topic/wars-conflicts-and-operations/world-war-ii/1945/okinawa.html' } ],
+    sources: [ { label: '미 해군 역사유산사령부 — 오키나와 전투', url: 'https://www.history.navy.mil/browse-by-topic/wars-conflicts-and-operations/world-war-ii/1945/okinawa.html', supports: [ 'dateLabel', 'story 주민 피해' ] } ],
     story: [
       '일본 본토 바로 앞의 큰 섬, 오키나와에서 마지막 큰 전투가 벌어졌어요.',
       '군인뿐 아니라 섬에 살던 많은 주민들도 다치고 목숨을 잃었어요.'
@@ -321,7 +321,7 @@ PACIFIC.EVENTS = [
     img: 'assets/img/events/war-end.jpg',
     imgAlt: '전함 미주리 갑판 위에서 열린 항복 문서 조인식',
     imgCredit: '미군 기록 사진 (퍼블릭 도메인)',
-    sources: [ { label: '미 국립문서기록관리청 — 2차대전 종전', url: 'https://prologue.blogs.archives.gov/2015/08/27/seventy-years-ago-the-end-of-world-war-ii/' }, { label: '미 국무부 — 소련 대일 선전포고', url: 'https://history.state.gov/historicaldocuments/frus1945v06/d402' } ],
+    sources: [ { label: '미 국립문서기록관리청 — 2차대전 종전', url: 'https://prologue.blogs.archives.gov/2015/08/27/seventy-years-ago-the-end-of-world-war-ii/', supports: [ 'dateLabel 8·15/9·2', 'parentCard' ] }, { label: '미 국무부 역사관 — 소련 대일 선전포고(1945)', url: 'https://history.state.gov/historicaldocuments/frus1945v06/d402', supports: [ 'parentCard 소련 참전' ] } ],
     story: [
       '1945년 8월 15일, 일본 제국이 항복을 받아들이며 전쟁이 멈췄어요.',
       '그날, 일본 제국의 지배를 받던 우리나라는 해방을 맞았어요. 바로 광복절이에요!'

@@ -596,6 +596,33 @@
   }
 }
 
+/* 세로 화면에서는 카드가 지도를 덮지 않도록 두 영역을 차례로 놓는다. */
+@media (max-width: 1023px) and (orientation: portrait) {
+  .map-stage {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    height: auto;
+    min-height: 0;
+  }
+
+  .map-canvas {
+    aspect-ratio: 1200 / 940;
+    flex: 0 0 auto;
+    height: auto;
+  }
+
+  .event-card {
+    bottom: auto;
+    left: auto;
+    margin: 0;
+    max-height: min(50dvh, 510px);
+    position: relative;
+    right: auto;
+    width: 100%;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .map-arrow {
     transition: none;

@@ -13,7 +13,7 @@ window.PACIFIC = window.PACIFIC || {};
     'coral-sea': '산호해',
     midway: '미드웨이 섬',
     guadalcanal: '과달카날 섬',
-    'island-hopping': '마셜 제도',
+    'island-hopping': '태평양 여러 섬',
     'philippine-sea': '필리핀해',
     'leyte-gulf': '필리핀 레이테만',
     'iwo-jima': '이오지마 섬',
@@ -347,23 +347,27 @@ window.PACIFIC = window.PACIFIC || {};
 
     function addMarker(options) {
       const point = project(options.lat, options.lon);
-      const marker = createSvgElement('g', 'map-marker' + (options.current ? ' is-current' : '') + (options.extra ? ' is-extra' : ''));
+      const marker = createSvgElement('g', 'map-marker' + (options.current ? ' is-current' : '') + (options.extra ? ' is-extra' : '') + (options.labelOnly ? ' is-label-only' : ''));
       const label = options.label || options.title;
       const title = createSvgElement('title');
       title.textContent = label;
       marker.appendChild(title);
 
-      const ring = createSvgElement('circle', 'marker-ring');
-      ring.setAttribute('r', '20');
-      marker.appendChild(ring);
-      const emoji = createSvgElement('text', 'marker-emoji');
-      emoji.setAttribute('y', '1');
-      emoji.textContent = options.emoji;
-      marker.appendChild(emoji);
+      if (!options.labelOnly) {
+        const ring = createSvgElement('circle', 'marker-ring');
+        ring.setAttribute('r', '20');
+        marker.appendChild(ring);
+        const emoji = createSvgElement('text', 'marker-emoji');
+        emoji.setAttribute('y', '1');
+        emoji.textContent = options.emoji;
+        marker.appendChild(emoji);
+      }
 
       if (options.showLabel) {
         const markerLabel = createSvgElement('text', 'marker-label');
-        markerLabel.setAttribute('y', '35');
+        markerLabel.setAttribute('x', String(options.labelX || 0));
+        markerLabel.setAttribute('y', String(options.labelY || 35));
+        if (options.labelAnchor) markerLabel.setAttribute('text-anchor', options.labelAnchor);
         markerLabel.textContent = label;
         marker.appendChild(markerLabel);
       }
@@ -390,7 +394,7 @@ window.PACIFIC = window.PACIFIC || {};
         node: marker,
         x: point[0],
         y: point[1],
-        scale: options.extra ? 0.8 : (options.current ? 1.14 : 1)
+        scale: options.labelOnly ? 1 : (options.extra ? 0.8 : (options.current ? 1.14 : 1))
       });
     }
 
@@ -429,6 +433,7 @@ window.PACIFIC = window.PACIFIC || {};
           });
         });
       } else {
+        const hasExtraMarkers = Array.isArray(event.extraMarkers) && event.extraMarkers.length > 0;
         addMarker({
           current: true,
           emoji: event.emoji,
@@ -436,6 +441,10 @@ window.PACIFIC = window.PACIFIC || {};
           lat: event.lat,
           lon: event.lon,
           label: getLocationLabel(event),
+          labelAnchor: hasExtraMarkers ? 'end' : '',
+          labelOnly: hasExtraMarkers,
+          labelX: hasExtraMarkers ? -28 : 0,
+          labelY: hasExtraMarkers ? 45 : 35,
           showLabel: true,
           title: event.title
         });

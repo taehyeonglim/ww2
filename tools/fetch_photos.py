@@ -95,13 +95,22 @@ def download(url, path):
         f.write(r.read())
 
 def main():
-    credits, failures = [], []
+    # 기존 크레딧을 불러와 병합 (재실행 시 기존 출처 기록 유실 방지)
+    creds_path = os.path.join(ROOT,'tools','tmp','photo-credits.json')
+    credits_by_slug = {}
+    if os.path.exists(creds_path):
+        try:
+            for c in json.load(open(creds_path, encoding='utf-8')):
+                credits_by_slug[c['slug']] = c
+        except Exception:
+            pass
+    failures = []
     for kind, slug, exact, query, boost in TARGETS:
         dest_dir = os.path.join(ROOT,'assets','img',kind)
         os.makedirs(dest_dir, exist_ok=True)
         dest = os.path.join(dest_dir, slug + '.jpg')
         if os.path.exists(dest):
-            print('skip', slug); continue
+            print('skip', slug); continue  # 기존 크레딧은 credits_by_slug에 보존됨
         candidates = ['File:'+t for t in exact]
         found = None
         for t in candidates:
@@ -120,13 +129,17 @@ def main():
             download(found['thumb'], dest)
         except Exception as e:
             failures.append(slug); print('DL-FAIL', slug, e); continue
-        credits.append(dict(kind=kind, slug=slug, **found))
+        credits_by_slug[slug] = dict(kind=kind, slug=slug, **found)
         print(f"OK {slug} ← {found['title']} [{found['license']}]")
         time.sleep(0.3)
     os.makedirs(os.path.join(ROOT,'tools','tmp'), exist_ok=True)
-    with open(os.path.join(ROOT,'tools','tmp','photo-credits.json'),'w',encoding='utf-8') as f:
+    credits = sorted(credits_by_slug.values(), key=lambda c: (c['kind'], c['slug']))
+    # 임시 파일에 쓴 후 원자적 교체 (중단 시 기존 파일 보존)
+    tmp = creds_path + '.tmp'
+    with open(tmp,'w',encoding='utf-8') as f:
         json.dump(credits, f, ensure_ascii=False, indent=1)
-    print(f"\nDONE ok={len(credits)} fail={len(failures)} {failures}")
+    os.replace(tmp, creds_path)
+    print(f"\nDONE total={len(credits)} newFail={len(failures)} {failures}")
 
 if __name__ == '__main__':
     main()
