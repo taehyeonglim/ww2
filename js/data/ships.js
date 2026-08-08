@@ -106,7 +106,7 @@ PACIFIC.SHIPS = [
       { label: '함께 탄 사람', value: '약 2,800명' },
       { label: '실은 비행기', value: '약 78대' }
     ],
-    specAsOf: '1941년', sourceUrl: 'https://www.history.navy.mil/research/histories/ship-histories/danfs/l/lexington-ii.html',
+    specAsOf: '1941년', sourceUrl: 'https://en.wikipedia.org/wiki/USS_Lexington_(CV-2)',
     story: '미국에서 가장 오래된 큰 항공모함 중 하나로, 사람들이 아끼던 배였어요.',
     funFacts: [
       '원래 순양전함으로 만들다가 도중에 항공모함으로 바뀌었어요.',
@@ -130,7 +130,7 @@ PACIFIC.SHIPS = [
       { label: '함께 탄 사람', value: '약 1,500명' },
       { label: '큰 대포', value: '14인치 주포 12문', compare: '포탄 하나가 아이 몸무게의 20배!' }
     ],
-    specAsOf: '1941년', sourceUrl: 'https://www.history.navy.mil/research/histories/ship-histories/danfs/a/arizona-ii.html',
+    specAsOf: '1941년', sourceUrl: 'https://en.wikipedia.org/wiki/USS_Arizona_(BB-39)',
     story: '진주만에서 가장 큰 아픔을 겪은 전함이에요. 지금은 평화를 지키자는 약속의 상징이 되었어요.',
     funFacts: [
       '1916년에 태어난, 당시로선 아주 큰 전함이었어요.',
@@ -154,7 +154,7 @@ PACIFIC.SHIPS = [
       { label: '함께 탄 사람', value: '약 1,500명 (전시 기준)' },
       { label: '큰 대포', value: '14인치 주포 10문' }
     ],
-    specAsOf: '1941년', sourceUrl: 'https://www.history.navy.mil/research/histories/ship-histories/danfs/n/nevada-iii.html',
+    specAsOf: '1941년', sourceUrl: 'https://en.wikipedia.org/wiki/USS_Nevada_(BB-36)',
     story: '진주만 공격 속에서 유일하게 움직여 바다로 나아가려 한 전함이에요.',
     funFacts: [
       '진주만에서 폭탄을 맞으면서도 항구를 빠져나가려고 끝까지 달렸어요.',
@@ -178,7 +178,7 @@ PACIFIC.SHIPS = [
       { label: '함께 탄 사람', value: '약 2,700명 (전시 기준)' },
       { label: '큰 대포', value: '16인치 주포 9문', compare: '포탄이 30km 넘게 날아가요' }
     ],
-    specAsOf: '1945년', sourceUrl: 'https://www.history.navy.mil/research/histories/ship-histories/danfs/m/missouri-iv.html',
+    specAsOf: '1945년', sourceUrl: 'https://en.wikipedia.org/wiki/USS_Missouri_(BB-63)',
     story: '전쟁의 마지막 날, 갑판 위에서 평화의 약속이 이루어진 특별한 전함이에요.',
     funFacts: [
       '1945년 9월 2일, 이 배의 갑판에서 일본 제국의 항복 문서 서명식이 열렸어요.',
@@ -202,7 +202,7 @@ PACIFIC.SHIPS = [
       { label: '함께 탄 사람', value: '약 90명' },
       { label: '특별한 점', value: '갑판에 6인치 대포가 2문', compare: '잠수함인데 대포가 커요' }
     ],
-    specAsOf: '1942년', sourceUrl: 'https://www.history.navy.mil/research/histories/ship-histories/danfs/n/nautilus-iv.html',
+    specAsOf: '1942년', sourceUrl: 'https://en.wikipedia.org/wiki/USS_Nautilus_(SS-168)',
     story: '미드웨이 해전의 숨은 공로자예요. 이 잠수함 덕분에 미군이 일본 제국 함대를 찾아냈거든요.',
     funFacts: [
       '미드웨이에서 일본 제국 함대를 공격하려다 일본 제국 해군 구축함 아라시에게 쫓겼어요.',
@@ -229,7 +229,7 @@ PACIFIC.SHIPS = [
       { label: '함께 탄 사람', value: '약 900명' },
       { label: '큰 대포', value: '8인치 주포 9문' }
     ],
-    specAsOf: '1942년', sourceUrl: 'https://www.history.navy.mil/research/histories/ship-histories/danfs/s/san-francisco-iii.html',
+    specAsOf: '1942년', sourceUrl: 'https://en.wikipedia.org/wiki/USS_San_Francisco_(CA-38)',
     story: '과달카날의 캄캄한 밤바다에서 싸운 순양함이에요.',
     funFacts: [
       '1942년 11월 과달카날 밤 해전에서 큰 상처를 입고도 끝까지 싸웠어요.',
@@ -280,7 +280,7 @@ PACIFIC.SHIPS = [
       { label: '타는 사람', value: '2명 (조종사, 뒤에 사수)' },
       { label: '싣는 폭탄', value: '최대 약 1톤' }
     ],
-    specAsOf: '1942년', sourceUrl: 'https://www.history.navy.mil/content/history/museums/nnam/explore/collections/aircraft/d/douglas-sbd-dauntless.html',
+    specAsOf: '1942년', sourceUrl: 'https://en.wikipedia.org/wiki/Douglas_SBD_Dauntless',
     story: '하늘 높은 곳에서 화살처럼 내리꽂히며 폭탄을 떨어뜨리는 급강하폭격기예요.',
     funFacts: [
       '돈틀리스는 "겁이 없다"는 뜻이에요.',
@@ -329,7 +329,7 @@ PACIFIC.SHIPS = [
       { label: '타는 사람', value: '3명' },
       { label: '무기', value: '어뢰(물속 폭탄) 1발' }
     ],
-    specAsOf: '1942년', sourceUrl: 'https://www.history.navy.mil/content/history/museums/nnam/explore/collections/aircraft/t/tbd-1-devastator.html',
+    specAsOf: '1942년', sourceUrl: 'https://en.wikipedia.org/wiki/Douglas_TBD_Devastator',
     story: '바다에 낮게 붙어 날며 어뢰를 떨어뜨리는 비행기예요. 뇌격기라고 불러요.',
     funFacts: [
       '어뢰를 쏘려면 적 앞에서 낮고 똑바로 날아야 해서 아주 위험했어요.',
@@ -452,7 +452,7 @@ PACIFIC.SHIPS = [
       { label: '함께 탄 사람', value: '약 2,500명' },
       { label: '큰 대포', value: '46cm 주포 9문', compare: '역사상 가장 큰 배 대포!' }
     ],
-    specAsOf: '1941년', sourceUrl: 'https://yamato-museum.com/en/',
+    specAsOf: '1941년', sourceUrl: 'https://en.wikipedia.org/wiki/Japanese_battleship_Yamato',
     story: '역사상 가장 큰 전함이에요. 하지만 시대는 이미 항공모함의 것이 되어 있었어요.',
     funFacts: [
       '대포알 하나 무게가 약 1.5톤! 작은 자동차만큼 무거워요.',
