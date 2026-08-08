@@ -48,7 +48,7 @@ window.PACIFIC = window.PACIFIC || {};
     modal.innerHTML = '<div class="ship-dialog-panel card" role="document">' +
       '<button class="ship-dialog-close" type="button" data-close aria-label="닫기">✕</button>' +
       '<div class="ship-detail-grid">' +
-      '<figure class="ship-detail-photo-wrap"><img class="ship-detail-photo" src="./' + ship.photo + '" alt="' + ship.photoAlt + '" width="800" height="600" loading="lazy"><figcaption class="ship-photo-credit">' + ship.photoCredit + '</figcaption></figure>' +
+      '<figure class="ship-detail-photo-wrap"><img class="ship-detail-photo" src="./' + ship.photo + '" alt="' + ship.photoAlt + '" width="1200" height="800" loading="lazy"><figcaption class="ship-photo-credit">' + ship.photoCredit + '</figcaption></figure>' +
       '<div class="ship-detail-content"><h2 class="ship-detail-heading" id="ship-dialog-title">' + ship.name + '</h2>' +
       '<p class="ship-detail-name-en">' + ship.nameEn + '</p><p class="ship-detail-story">' + ship.story + '</p>' +
       '<table class="ship-specs"><tbody>' + specs + '</tbody></table><p class="ship-spec-as-of">제원 기준: ' + ship.specAsOf + '</p>' +

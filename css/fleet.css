@@ -182,19 +182,21 @@ body.modal-open {
 }
 
 .ship-detail-grid {
-  display: grid;
-  grid-template-columns: minmax(220px, .9fr) minmax(0, 1.1fr);
-  gap: 28px;
+  display: block;
 }
 
 .ship-detail-photo-wrap {
-  align-self: start;
+  margin: 0 0 22px;
 }
 
 .ship-detail-photo {
+  display: block;
   width: 100%;
-  aspect-ratio: 4 / 3;
+  height: auto;              /* HTML height 속성 무력화 — aspect-ratio가 높이를 결정 */
+  aspect-ratio: 3 / 2;       /* 가로로 긴 배 사진용 */
+  max-height: 46vh;          /* 세로로 긴 화면에서 사진이 화면을 다 덮지 않게 */
   object-fit: cover;
+  object-position: center;
   border-radius: var(--radius-md);
   background: var(--land);
 }
@@ -503,13 +505,8 @@ body.modal-open {
     border-radius: var(--radius-lg) var(--radius-lg) 0 0;
   }
 
-  .ship-detail-grid {
-    grid-template-columns: 1fr;
-    gap: 18px;
-  }
-
   .ship-detail-photo-wrap {
-    max-width: 520px;
+    max-width: 100%;
   }
 
   .compare-targets {
