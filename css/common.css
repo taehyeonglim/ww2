@@ -295,9 +295,7 @@ main {
   padding: clamp(28px, 5vw, 56px);
   border: 2px solid rgba(168, 212, 232, .8);
   border-radius: 36px;
-  background:
-    linear-gradient(120deg, rgba(255, 253, 247, .98) 0%, rgba(255, 253, 247, .88) 55%, rgba(255, 253, 247, .58) 100%),
-    url('../assets/img/art/hero.png') center / cover no-repeat;
+  background: linear-gradient(120deg, rgba(255, 253, 247, .98) 0%, rgba(255, 253, 247, .88) 55%, rgba(255, 253, 247, .58) 100%);
   box-shadow: var(--shadow-card);
 }
 

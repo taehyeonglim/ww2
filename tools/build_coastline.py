@@ -42,14 +42,25 @@ def fetch():
 def norm_lon(lon):
     return lon + 360 if lon < 0 else lon
 
-def project(lat, lon):
+def project(lat, lon_norm):
+    """lon_norm: 이미 [lonMin, lonMax] 좌표계(0~360 연속)로 정규화된 경도"""
     c = CFG
-    x = (lon - c['lonMin']) * c['width'] / (c['lonMax'] - c['lonMin'])
+    x = (lon_norm - c['lonMin']) * c['width'] / (c['lonMax'] - c['lonMin'])
     y = (c['latMax'] - lat) * c['height'] / (c['latMax'] - c['latMin'])
     return (x, y)
 
-# --- Sutherland–Hodgman: 볼록 클립(bbox) ---
-def clip_polygon(pts, cfg):
+# 날짜변경선 문제 해결: 원본 [-180,180] 공간에서 두 개의 창으로 나눠 클리핑.
+#  - 창 A: lon [95, 180]   → shift 0
+#  - 창 B: lon [-180, lonMax-360] → shift +360
+# 각 창 내부는 경도가 연속이므로, 유라시아처럼 서경·동경을 모두 가진 링도
+# 창 경계에서 자연스럽게 잘린다 (단순 +360 정규화 시 생기는 가로지르기 오염 방지).
+WINDOWS = [
+    {'lo': CFG['lonMin'], 'hi': 180.0, 'shift': 0.0},
+    {'lo': -180.0, 'hi': CFG['lonMax'] - 360.0, 'shift': 360.0},
+]
+
+# --- Sutherland–Hodgman: 볼록 클립(임의 경도 창) ---
+def clip_polygon(pts, lon_lo, lon_hi):
     def clip_edge(pts, inside, intersect):
         out = []
         n = len(pts)
@@ -63,7 +74,7 @@ def clip_polygon(pts, cfg):
             elif pin:
                 out.append(intersect(prv, cur))
         return out
-    x0, x1, y0, y1 = cfg['lonMin'], cfg['lonMax'], cfg['latMin'], cfg['latMax']
+    x0, x1, y0, y1 = lon_lo, lon_hi, CFG['latMin'], CFG['latMax']
     def ix_v(a, b, xv):  # 수직선 x=xv 교점
         t = (xv - a[0]) / (b[0] - a[0])
         return (xv, a[1] + t * (b[1] - a[1]))
@@ -122,22 +133,21 @@ def main():
         polys = geom['coordinates'] if geom['type'] == 'MultiPolygon' else [geom['coordinates']]
         for poly in polys:
             ring = poly[0]  # 외곽 링만 (구멍=호수는 무시)
-            norm = [(norm_lon(lon), lat) for lon, lat in ring]
-            # bbox 밖 전체 스킵 (빠른 배제)
-            xs = [p[0] for p in norm]; ys = [p[1] for p in norm]
-            if max(xs) < CFG['lonMin'] or min(xs) > CFG['lonMax'] or \
-               max(ys) < CFG['latMin'] or min(ys) > CFG['latMax']:
-                continue
-            clipped = clip_polygon([(x, y) for x, y in norm], CFG)
-            if len(clipped) < 3:
-                continue
-            svg = [project(lat, lon) for lon, lat in clipped]
-            svg = rdp(svg, EPS)
-            if len(svg) < 3 or ring_area(svg) < MIN_AREA:
-                continue
-            d = 'M' + 'L'.join(f'{x:.1f} {y:.1f}' for x, y in svg) + 'Z'
-            paths.append(d)
-            total_pts += len(svg)
+            for win in WINDOWS:
+                xs = [p[0] for p in ring]; ys = [p[1] for p in ring]
+                if max(xs) < win['lo'] or min(xs) > win['hi'] or \
+                   max(ys) < CFG['latMin'] or min(ys) > CFG['latMax']:
+                    continue
+                clipped = clip_polygon([(lon, lat) for lon, lat in ring], win['lo'], win['hi'])
+                if len(clipped) < 3:
+                    continue
+                svg = [project(lat, lon + win['shift']) for lon, lat in clipped]
+                svg = rdp(svg, EPS)
+                if len(svg) < 3 or ring_area(svg) < MIN_AREA:
+                    continue
+                d = 'M' + 'L'.join(f'{x:.1f} {y:.1f}' for x, y in svg) + 'Z'
+                paths.append(d)
+                total_pts += len(svg)
     dots = []
     for lat, lon, r in DOT_ISLANDS:
         x, y = project(lat, norm_lon(lon))

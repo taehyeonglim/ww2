@@ -158,6 +158,14 @@
   stroke: var(--imperial);
 }
 
+.map-arrow-head-navy {
+  fill: var(--navy);
+}
+
+.map-arrow-head-imperial {
+  fill: var(--imperial);
+}
+
 .map-arrow.arrow-move.is-complete {
   stroke-dasharray: 10 8;
 }

@@ -136,7 +136,14 @@ window.PACIFIC = window.PACIFIC || {};
     window.speechSynthesis.addEventListener('voiceschanged', inspectVoices);
   }
   inspectVoices();
-  window.setTimeout(inspectVoices, 1200);
+  window.setTimeout(function () {
+    if (!voicesResolved && hasSpeech && !window.speechSynthesis.getVoices().length) {
+      voicesResolved = true;
+      publishTtsReady(false);
+    } else {
+      inspectVoices();
+    }
+  }, 1200);
 
   window.addEventListener('pagehide', function () {
     PACIFIC.tts.stop();

@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>퀴즈 · 태평양 대작전</title>
+  <meta name="description" content="8세 어린이를 위한 태평양 전쟁 역사 학습 사이트">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./css/common.css">
+  <link rel="stylesheet" href="./css/quiz.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>⚓</text></svg>">
+</head>
+<body class="page-quiz">
+  <a class="skip-link" href="#main">본문 바로가기</a>
+  <header class="site-nav">
+    <a class="nav-home" href="./index.html"><span class="nav-logo" aria-hidden="true">⚓</span> 태평양 대작전</a>
+    <nav class="nav-links" aria-label="주요 메뉴">
+      <a href="./map.html" class="nav-link" data-page="map">🗺️ 지도</a>
+      <a href="./fleet.html" class="nav-link" data-page="fleet">🚢 도감</a>
+      <a href="./quiz.html" class="nav-link" data-page="quiz">⭐ 퀴즈</a>
+    </nav>
+  </header>
+  <main id="main" class="quiz-main">
+    <div id="quiz-app" class="quiz-stage" aria-live="polite"></div>
+  </main>
+  <footer class="site-footer">
+    <p>어린이 역사 공부를 위해 만든 사이트예요. 사진 출처는 <a href="https://github.com/taehyeonglim/ww2/blob/main/CREDITS.md">여기</a>에 있어요.</p>
+  </footer>
+  <script src="./js/data/quiz-data.js"></script>
+  <script src="./js/common.js"></script>
+  <script src="./js/quiz.js"></script>
+</body>
+</html>
